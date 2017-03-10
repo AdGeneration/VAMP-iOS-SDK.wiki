@@ -1,1 +1,250 @@
-a
+* [最新ReleaseNote](https://github.com/AdGeneration/VAMP-iOS-SDK/releases)
+* 対象OSバージョン：iOS 7.1以降
+* 対象Xcodeバージョン：Xcode 8以降
+
+## SDKインストール手順
+
+開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。
+
+### 1. 動画リワード用SDKのインストール
+SDKを以下よりダウンロードしてください。  
+https://github.com/AdGeneration/VAMP-iOS-SDK/releases
+
+※**アドネットワーク各社のSDK**も合わせてダウンロードしてください。
+
+ダウンロードしたVAMP.frameworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。 
+
+※AppVadorSDKはRTB配信のために動画再生プレーヤーとして機能する為に必要です。
+"Copy items if needed"にチェックがついていることを確認して、Finishを押します。
+
+### 2. 接続先アドネットワークSDKのインストール
+* AppLovin
+	* AppLovinSDK.framework
+* maio
+	* Maio.framework
+* UnityAds
+	* UnityAds.framework
+* AppVador
+	* AppVadorSDK.framework
+
+
+### 3. その他frameworkの追加
+
+Xcodeのプロジェクトナビゲータからプロジェクトファイルを選択し、
+"TARGETS" > アプリケーションスキーマ > "General"タブ > "Linked Frameworks and Libraries"
+の+ボタンから、各SDKが使用するframeworkの追加をしてください。
+
+"（Optional）"と記載しているものは、StatusをOptionalにしてください。
+
+#### VAMP.framework
+
+* AdSupport.framework（Optional）
+* SystemConfiguration.framework
+* CoreTelephony.framework
+* MediaPlayer.framework
+* Security.framework
+* QuartzCore.framework
+* CoreGraphics.framework
+
+上記frameworkに加え、以下の各接続先アドネットワークに必要なframeworkを追加してください。
+
+#### AppLovinSDK.framework
+
+- AdSupport
+- AVFoundation
+- CoreGraphics
+- CoreMedia
+- CoreTelephony
+- StoreKit
+- SystemConfiguration
+- UIKit
+- WebKit (Optional)
+
+#### AppVadorSDK.framework
+
+* MediaPlayer.framework
+* Foundation.framework
+* AdSupport.framework
+* CoreTelephony.framework
+* CoreMedia.framework
+* AVFoundation.framework
+
+#### Maio.framework
+
+なし
+
+#### UnityAds.framework
+
+なし
+
+#### Build Settingsの修正
+
+Build SettiongsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
+
+### Swiftでの実装
+
+プロジェクト直下に以下の一行を書いたhファイルを作成します（ここでは名前をHeader.hとする）。
+
+`#import <VAMP/VAMP.h>`
+
+Build Settingsの「SwiftCompiler-Code Generation」内の「Objective-C Bridging Header」にHeader.hを設定します。
+
+### 4. 広告表示を実装する
+
+VAMPフレームワークをインポートして、VAMPデリゲートをセットしてください。
+
+```
+import VAMP
+
+class VideoSingleViewController:UIViewController, VAMPDelegate {
+```
+
+### 5. 実装方法
+
+
+#### 初期設定
+```
+    let pubId:String! = "*****" // 広告枠IDを設定してください
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.adReward = VAMP()       
+        self.adReward.setPlacementId(self.pubId)
+        self.adReward.delegate = self
+        self.adReward.setRootViewController(self)
+    }
+```
+
+アドジェネ管理画面で発行された広告枠IDを*****に設定
+
+#### 広告の読み込み
+
+```
+    self.adReward.load()
+```
+
+広告の読み込み完了時にはvampDidReceiveが通知されます。
+
+#### 表示（再生）
+
+```
+    self.adReward.show()
+```
+
+##### 広告枠ID
+
+```
+    self.adReward.setPlacementId(self.pubId)
+```
+
+AdGenerationの管理画面から取得してください。
+
+各メソッドの仕様やオプションについて
+
+iOSリファレンスをご参照ください。
+
+https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
+
+### デリゲート
+
+#### 広告表示準備完了
+
+```
+- (void)vampDidReceive:(NSString *)placementId adnwName:(NSString *)adnwName;
+```
+
+広告のロードが成功したタイミングで呼び出されます。
+
+#### 失敗
+
+```
+- (void)vampDidFail:(NSString *)placementId error:(VAMPError *)error;
+```
+
+広告のロードに失敗したタイミングで呼び出されます。
+
+- VAMPErrorCodeUnknown:不明なエラー（起動元アプリと接続できなくなった場合など）
+- VAMPErrorCodeServerError:サーバー間通信エラー
+- VAMPErrorCodeNoAdnetwork:配信可能なアドネットワークがない
+- VAMPErrorCodeNeedConnection:通信不通
+- VAMPErrorCodeMediationTimeout:タイムアウト
+- VAMPErrorCodeUserCancel:ユーザ都合の途中終了
+- VAMPErrorCodeNoAdStock:広告在庫が無い。またはアドネットワーク側エラー。
+- VAMPErrorCodeAdnetworkError:アドネットワーク側のエラー
+
+#### 広告閉じる
+
+```
+- (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName;
+```
+広告を閉じたタイミングで呼び出されます。
+
+#### インセンティブ付与通知
+
+```
+- (void)vampDidComplete:(NSString *)placementId adnwName:(NSString *)adnwName;
+```
+
+動画再生完了時、または広告が閉じられた時にインセンティブが付与してOKな状態であれば呼び出されます。
+動画の再生を途中でやめた場合は本Delegateは呼び出されません。
+
+#### アドネットワーク毎の広告取得 開始
+
+```
+- (void)vampLoadStart:(NSString *)placementId adnwName:(NSString *)adnwName;
+```
+
+アドネットワーク毎の広告取得が開始されたときに通知する。
+
+
+#### アドネットワーク毎の広告取得 結果
+
+```
+- (void)vampLoadResult:(NSString *)placementId success:(BOOL)success 
+adnwName:(NSString *)adnwName message:(NSString *)message;
+```
+
+アドネットワーク毎の広告取得結果を通知する。（success,failedどちらも通知）
+この通知をもとにshowしないようご注意ください。showする判定は、onReceiveを受け取ったタイミングで判断ください。
+
+#### 期限切れ
+`- (void)vampDidExpired:(NSString *)placementId;`
+
+vampDidReceiveを受けてからの有効期限（55分）が切れました。showするには再度loadを行う必要が有ります
+
+### 6. テストモード
+
+テストモードをONにすることで、テスト広告による表示確認が可能です。  
+（アプリをリリースするときは必ず本コードは削除してください）
+
+```
+VAMP.setTestMode(true)
+```
+
+### 7. デバッグモード
+
+デバッグモードをONにすることで、詳細なログが出力されます。  
+（アプリをリリースするときは必ず本コードは削除してください）
+
+```
+VAMP.setDebugMode(true)
+```
+
+### 8. 初期化メディエーション
+アドネットワークのSDKを初期化します。
+
+```
+// 全てデフォルト値（initializeState:AUTO、duration:10）
+- (void)initializeAdnwSDK:(NSString *)placementId; 
+```
+```
+self.adReward.initializeAdnwSDK("{広告枠ID}", initializeState:VAMPInitializeState.AUTO, duration:10) 
+```
+
+３つのモードがあり、ALLは全てのアドネットワークを初期化。WEIGHTは配信比率が高いものを１つ初期化。AUTOはネット接続環境がWi-FiならALL、それ以外ならWEIGTHになります。
+
+durationは複数のアドネットワークSDKを初期化する際の実行する間隔を指定できます。間隔は4秒〜60秒で設定できます。デフォルトは10秒です。
+
+### 9. 注意事項
+
+- 通信状況や動画広告によってはロードに時間がかかる場合があります。特に各アドネットワークの初回のロードは時間がかかる傾向にありますのでご注意ください。
