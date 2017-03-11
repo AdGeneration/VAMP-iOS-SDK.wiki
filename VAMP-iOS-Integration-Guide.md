@@ -89,7 +89,7 @@ Build SettiongsのLinking > Other Linker Flagsに"-ObjC"を指定してくださ
 
 Build Settingsの「SwiftCompiler-Code Generation」内の「Objective-C Bridging Header」にHeader.hを設定します。
 
-### 4. 広告表示を実装する
+### 4-1. 広告表示を実装する
 
 VAMPフレームワークをインポートして、VAMPデリゲートをセットしてください。
 
@@ -99,7 +99,7 @@ import VAMP
 class VideoSingleViewController:UIViewController, VAMPDelegate {
 ```
 
-### 5. 実装方法
+### 5-1. 実装方法
 
 
 #### 初期設定
@@ -144,6 +144,66 @@ AdGenerationの管理画面から取得してください。
 iOSリファレンスをご参照ください。
 
 https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
+
+### Objective-Cでの実装
+### 4-2. 広告表示を実装する
+
+VAMPフレームワークをインポートして、VAMPデリゲートをセットしてください。
+
+```
+i#import <VAMP/VAMP.h>
+
+@interface VideoSingleViewController : UIViewController<VAMPDelegate>
+
+```
+
+### 5-2. 実装方法
+
+
+#### 初期設定
+```
+  static NSString * const pubId = @"*****"; // 広告枠IDを設定してください
+
+  - (void)viewDidLoad {
+      [super viewDidLoad];
+    
+      self.adReward = [[VAMP alloc] init];
+      [self.adReward setPlacementId:pubId];
+      self.adReward.delegate = self;
+      [self.adReward setRootViewController:self];
+  }
+```
+
+アドジェネ管理画面で発行された広告枠IDを*****に設定
+
+#### 広告の読み込み
+
+```
+    [self.adReward load]
+```
+
+広告の読み込み完了時にはvampDidReceiveが通知されます。
+
+#### 表示（再生）
+
+```
+    [self.adReward show]
+```
+
+##### 広告枠ID
+
+```
+    [self.adReward setPlacementId:pubId]
+```
+
+AdGenerationの管理画面から取得してください。
+
+各メソッドの仕様やオプションについて
+
+iOSリファレンスをご参照ください。
+
+https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
+
 
 ### デリゲート
 
@@ -248,3 +308,4 @@ durationは複数のアドネットワークSDKを初期化する際の実行す
 ### 9. 注意事項
 
 - 通信状況や動画広告によってはロードに時間がかかる場合があります。特に各アドネットワークの初回のロードは時間がかかる傾向にありますのでご注意ください。
+
