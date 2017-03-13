@@ -1,3 +1,3 @@
-[VAMP iOS Integration Guide](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-Integration-Guide)
+[VAMP Android Integration Guide](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-API-Reference)
 
-[VAMP iOS API Reference](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference)
+[VAMP Android API Reference](https://github.com/AdGeneration/VAMP-Android-SDK/wiki/VAMP-Android-SDK-Manual)
