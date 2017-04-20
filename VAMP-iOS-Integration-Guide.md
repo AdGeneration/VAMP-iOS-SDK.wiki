@@ -25,11 +25,14 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 * UnityAds
 	* UnityAds.framework
 * AppVador
-	* APVReward.framework　※VAMP SDK v1.0.3からAppVadorSDK→APVRewardに名前が変更になりました。
+	* APVReward.framework
+
+※VAMP SDK v1.0.3からAppVadorSDK→APVRewardに名前が変更になりました。
 
 ### 2-1. RTB配信Player
 * ADGPlayer
 	* ADGPlayer.framework
+
 ※VAMP SDK v1.0.3から追加されました。RTB配信のために必要となります。
 
 ### 3. その他frameworkの追加
