@@ -4,7 +4,10 @@
 https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 ### サンプルソースコード
-https://github.com/AdGeneration/VAMP-iOS-SDK
+#### Objective-c
+https://github.com/AdGeneration/VAMP-iOS-SDK/tree/master/RewardSampleForObjC
+#### Swift
+https://github.com/AdGeneration/VAMP-iOS-SDK/tree/master/RewardSampleForSwift
 
 ### 実装マニュアル
 https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-Integration-Guide
