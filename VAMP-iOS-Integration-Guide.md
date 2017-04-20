@@ -25,7 +25,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 * UnityAds
 	* UnityAds.framework
 * AppVador
-	* AppVadorSDK.framework
+	* APVReward.framework
 
 
 ### 3. その他frameworkの追加
