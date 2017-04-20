@@ -33,7 +33,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 * ADGPlayer
 	* ADGPlayer.framework
 
-※VAMP SDK v1.0.3から追加されました。RTB配信のために必要となります。
+※ADGPlayerはVAMP SDK v1.0.3から追加されました。RTB配信のために必要となります。
 
 ### 3. その他frameworkの追加
 
