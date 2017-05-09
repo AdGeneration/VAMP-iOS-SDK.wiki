@@ -1,4 +1,4 @@
-Version： v1.0.3
+Version： v1.0.5
 
 対応OS： 7.1以降
 ## API Reference
@@ -8,6 +8,7 @@ Version： v1.0.3
         - [isTestMode](#istestmode)
         - [setDebugMode](#setdebugmode)
         - [isDebugMode](#isdebugmode)
+        - [setMediationTimeout](#setmediationtimeout)
         - [SDKVersion](#sdkversion)
         - [setPlacementId](#setplacementid)
         - [SDKVersion](#sdkversion)
@@ -68,6 +69,14 @@ Version： v1.0.3
 + (BOOL)isDebugMode;
 ~~~
 ログを詳細に出力するデバッグモードがONかOFFかを返却します。
+***
+
+#### setMediationTimeout
+~~~objective-c
++ (void)setMediationTimeout:(float)timeout;
+~~~
+アドネットワーク側の広告取得を待つタイムアウト時間を設定する。
+秒単位で指定する。最小5秒、最大60秒。デフォルトは15秒。
 ***
 
 #### SDKVersion
