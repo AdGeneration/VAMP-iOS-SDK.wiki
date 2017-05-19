@@ -119,7 +119,7 @@ duration:秒単位で指定する。最小4秒、最大60秒。デフォルト�
 #### VAMPInitializeState
 |コード|内容|
 |---|---|
-|kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替える（Wi-Fi:ALL、キャリア回線:BEST）|
+|kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替える（Wi-Fi:ALL、キャリア回線:WEIGHT）|
 |kVAMPInitializeStateWEIGHT|配信比率が高いものをひとつ初期化する|
 |kVAMPInitializeStateALL|全アドネットワークを初期化する|
 ※デフォルトはAUTO。
