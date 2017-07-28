@@ -114,7 +114,7 @@ initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duratio
 
 duration:秒単位で指定する。最小4秒、最大60秒。デフォルトは10秒。
 
-（対象:AppLovin、maio、UnityAds）
+（対象:AppLovin、maio、UnityAds、Vungle）
 
 #### VAMPInitializeState
 |コード|内容|
