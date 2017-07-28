@@ -1,4 +1,4 @@
-Version： v1.2.1
+Version： v1.2.2
 
 対応OS： 7.1以降
 ## API Reference
@@ -122,6 +122,7 @@ duration:秒単位で指定する。最小4秒、最大60秒。デフォルト�
 |kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替える（Wi-Fi:ALL、キャリア回線:WEIGHT）|
 |kVAMPInitializeStateWEIGHT|配信比率が高いものをひとつ初期化する|
 |kVAMPInitializeStateALL|全アドネットワークを初期化する|
+|kVAMPInitializeStateWIFIONLY|Wi-Fi接続時のみ全アドネットワークの初期化を実行します。added on 2017-07-27 SDK1.2.2|
 ※デフォルトはAUTO。
 ***
 
@@ -196,6 +197,7 @@ showで広告を表示する前に、load済みかどうかを確認するため
 |VAMPErrorCodeUserCancel|ユーザ都合の途中終了|
 |VAMPErrorCodeNoAdStock|広告在庫が無い。またはアドネットワーク側エラー。|
 |VAMPErrorCodeAdnetworkError|アドネットワーク側のエラー|
+|VAMPErrorCodeNotSupportedOsVersion|非対応OSバージョン。added on 2017-07-27 SDK1.2.2|
 ***
 
 #### vampDidExpired
