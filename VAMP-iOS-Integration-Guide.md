@@ -258,6 +258,8 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 - VAMPErrorCodeUserCancel:ユーザ都合の途中終了
 - VAMPErrorCodeNoAdStock:広告在庫が無い。またはアドネットワーク側エラー。
 - VAMPErrorCodeAdnetworkError:アドネットワーク側のエラー
+- VAMPErrorCodeAdnetworkError:アドネットワーク側のエラー
+- VAMPErrorCodeNotSupportedOsVersion:非対応OSバージョン
 
 #### 広告閉じる
 
