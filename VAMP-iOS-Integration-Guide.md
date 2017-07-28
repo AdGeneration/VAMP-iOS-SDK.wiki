@@ -87,21 +87,22 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 なし
 
 #### VungleSDK.framework
-AdSupport.framework
-AudioToolbox.framework
-AVFoundation.framework
-CFNetwork.framework
-CoreGraphics.framework
-CoreMedia.framework
-Foundation.framework
-libz.dylib or libz.tbd
-libsqlite3.dylib or libsqlite3.tbd
-MediaPlayer.framework
-QuartzCore.framework
-StoreKit.framework
-SystemConfiguration.framework
-UIKit.framework
-WebKit.framework
+
+* AdSupport.framework
+* AudioToolbox.framework
+* AVFoundation.framework
+* CFNetwork.framework
+* CoreGraphics.framework
+* CoreMedia.framework
+* Foundation.framework
+* libz.dylib or libz.tbd
+* libsqlite3.dylib or libsqlite3.tbd
+* MediaPlayer.framework
+* QuartzCore.framework
+* StoreKit.framework
+* SystemConfiguration.framework
+* UIKit.framework
+* WebKit.framework
 
 #### Build Settingsの修正
 
