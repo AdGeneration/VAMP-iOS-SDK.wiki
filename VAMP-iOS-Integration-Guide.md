@@ -332,7 +332,7 @@ VAMP.setDebugMode(true)
 self.adReward.initializeAdnwSDK("{広告枠ID}", initializeState:VAMPInitializeState.AUTO, duration:10) 
 ```
 
-３つのモードがあり、ALLは全てのアドネットワークを初期化。WEIGHTは配信比率が高いものを１つ初期化。AUTOはネット接続環境がWi-FiならALL、それ以外ならWEIGTHになります。
+4つのモードがあり、ALLは全てのアドネットワークを初期化。WEIGHTは配信比率が高いものを１つ初期化。AUTOはネット接続環境がWi-FiならALL、それ以外ならWEIGTHになります。WIFI_ONLYは接続環境がキャリア回線の時はアドネットワークを初期化せず、WiFi環境時のみアドネットワーク全てを初期化します。
 
 durationは複数のアドネットワークSDKを初期化する際の実行する間隔を指定できます。間隔は4秒〜60秒で設定できます。デフォルトは10秒です。
 
