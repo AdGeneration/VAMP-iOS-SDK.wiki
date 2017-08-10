@@ -20,6 +20,8 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 ### 2. 接続先アドネットワークSDKのインストール
 * AppLovin
 	* AppLovinSDK.framework
+* AdMob
+	* GoogleMobileAds.framework
 * maio
 	* Maio.framework
 * UnityAds
