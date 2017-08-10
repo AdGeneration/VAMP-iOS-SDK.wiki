@@ -339,9 +339,11 @@ durationは複数のアドネットワークSDKを初期化する際の実行す
 ### 9. 注意事項
 
 - 通信状況や動画広告によってはロードに時間がかかる場合があります。特に各アドネットワークの初回のロードは時間がかかる傾向にありますのでご注意ください。
-- 自社広告・純広告でLINEスタンプ、LINEきせかえ機能を使う場合は、info.plistに以下を追記する必要があります。
+- 自社広告・純広告でLINEスタンプ、LINEきせかえ機能を使う場合は、info.plistに以下を追記する必要があります。  
 
-`<key>LSApplicationQueriesSchemes</key>`
-`<array>`
-    `<string>line</string>`
-`</array>`
+```
+<key>LSApplicationQueriesSchemes</key>
+<array>
+    <string>line</string>
+</array>
+```
