@@ -14,7 +14,6 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 ダウンロードしたVAMP.frameworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。 
 
-※AppVadorSDKはRTB配信のために動画再生プレーヤーとして機能する為に必要です。
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
 ### 2. 接続先アドネットワークSDKのインストール
@@ -28,10 +27,6 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 	* UnityAds.framework
 * Vungle
 	* VungleSDK.framework
-* AppVador
-	* APVReward.framework
-
-※VAMP SDK v1.0.3からAppVadorSDK→APVRewardに名前が変更になりました。
 
 ### 2-1. RTB配信Player
 * ADGPlayer
@@ -70,15 +65,6 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - SystemConfiguration
 - UIKit
 - WebKit (Optional)
-
-#### AppVadorSDK.framework
-
-* MediaPlayer.framework
-* Foundation.framework
-* AdSupport.framework
-* CoreTelephony.framework
-* CoreMedia.framework
-* AVFoundation.framework
 
 #### Maio.framework
 

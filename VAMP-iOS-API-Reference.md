@@ -1,4 +1,4 @@
-Version： v1.2.2
+Version： v1.2.4
 
 対応OS： 7.1以降
 ## API Reference
@@ -13,7 +13,9 @@ Version： v1.2.2
         - [setPlacementId](#setplacementid)
         - [SDKVersion](#sdkversion)
         - [SupportedOSVersion](#supportedosversion)
+        - [isSupprtedOSVersion](#issupportedosversion)
         - [initializeAdnwSDK](#initializeadnwsdk)
+        - [getCountryCode](#getcountrycode)
         - [load](#load)
         - [isReady](#isready)
         - [show](#show)
@@ -75,8 +77,8 @@ Version： v1.2.2
 ~~~objective-c
 + (void)setMediationTimeout:(float)timeout;
 ~~~
-アドネットワーク側の広告取得を待つタイムアウト時間を設定する。
-秒単位で指定する。最小5秒、最大60秒。デフォルトは15秒。
+アドネットワーク側の広告取得を待つタイムアウト時間を設定します。
+秒単位で指定。最小5秒、最大60秒。デフォルトは15秒。
 ***
 
 #### SDKVersion
@@ -102,6 +104,13 @@ VAMPのSDKバージョンを返却します。例）v1.2.1
 例）7.0
 ***
 
+#### isSupportedOSVersion
+~~~objective-c
++ (BOOL)isSupportedOSVersion;
+~~~
+サポート対象OSか確認できます。  
+※ add on v1.2.4
+
 #### initializeAdnwSDK
 ~~~objective-c
 - (void)initializeAdnwSDK:(NSString *)placementId;
@@ -110,27 +119,34 @@ VAMPのSDKバージョンを返却します。例）v1.2.1
 - (void)initializeAdnwSDK:(NSString *)placementId 
 initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duration;
 ~~~
-アプリ起動時にアドネットワークのSDKを初期化する。
+アプリ起動時にアドネットワークのSDKを初期化します。
 
-duration:秒単位で指定する。最小4秒、最大60秒。デフォルトは10秒。
+duration:秒単位で指定。最小4秒、最大60秒。デフォルトは10秒。
 
 （対象:AppLovin、maio、UnityAds、Vungle）
 
 #### VAMPInitializeState
 |コード|内容|
 |---|---|
-|kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替える（Wi-Fi:ALL、キャリア回線:WEIGHT）|
-|kVAMPInitializeStateWEIGHT|配信比率が高いものをひとつ初期化する|
-|kVAMPInitializeStateALL|全アドネットワークを初期化する|
+|kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替えます（Wi-Fi:ALL、キャリア回線:WEIGHT）|
+|kVAMPInitializeStateWEIGHT|配信比率が高いものをひとつ初期化します|
+|kVAMPInitializeStateALL|全アドネットワークを初期化します|
 |kVAMPInitializeStateWIFIONLY|Wi-Fi接続時のみ全アドネットワークの初期化を実行します。added on 2017-07-27 SDK1.2.2|
 ※デフォルトはAUTO。
 ***
+
+#### getCountryCode
+~~~objective-c
++ (void)getCountryCode:(void (^)(NSString *countryCode))completionHandler;
+~~~
+2文字の国コード(JP、USなど)を取得します。IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"が返却されます。  
+※ add on v1.2.4
 
 #### load
 ~~~objective-c
 - (void)load;
 ~~~
-再生する動画を準備する。
+再生する動画を準備します。
 
 ※各アドネットワークに在庫の確認、動画ファイルやエンドカード素材のダウンロードなど
 ***
@@ -139,7 +155,7 @@ duration:秒単位で指定する。最小4秒、最大60秒。デフォルト�
 ~~~objective-c
 - (BOOL)isReady;
 ~~~
-showで広告を表示する前に、load済みかどうかを確認するためのメソッド。
+showで広告を表示する前に、load済みかどうかを確認するためのメソッドです。
 ***
 
 #### show
@@ -154,14 +170,14 @@ showで広告を表示する前に、load済みかどうかを確認するため
 ~~~objective-c
 - (void)vampDidReceive:(NSString *)placementId adnwName:(NSString *)adnwName;
 ~~~
-広告表示が可能になると通知される（優先順位よりスピード優位）。
+広告表示が可能になると通知されます（優先順位よりスピード優位）。
 ***
 
 #### vampDidComplete
 ~~~objective-c
 - (void)vampDidComplete:(NSString *)placementId response:(NSDictionary *)response;
 ~~~
-動画再生が完了すると通知される。インセンティブを付与する判定基準となります。
+動画再生が完了すると通知されます。インセンティブを付与する判定基準となります。
 
 ※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。
 
@@ -176,7 +192,7 @@ showで広告を表示する前に、load済みかどうかを確認するため
 ~~~objective-c
 - (void)vampDidClose:(NSString *)placementId response:(NSDictionary *)response;
 ~~~
-動画プレーヤー、エンドカードが閉じられたタイミングで通知。
+動画プレーヤー、エンドカードが閉じられたタイミングで通知されます。
 
 ※ユーザキャンセルなども含むので、インセンティブ付与はvampDidCompleteで判定すること
 ***
@@ -185,7 +201,7 @@ showで広告を表示する前に、load済みかどうかを確認するため
 ~~~objective-c
 - (void)vampDidFail:(NSString *)placementId error:(VAMPError *)error;
 ~~~
-広告が表示できない。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）
+広告が表示できないときに通知されます。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）
 #### VAMP.VAMPError
 |コード|内容|
 |---|---|
@@ -204,7 +220,7 @@ showで広告を表示する前に、load済みかどうかを確認するため
 ~~~objective-c
 - (void)vampDidExpired:(NSString *)placementId;
 ~~~
-load完了から１時間以上経つとRTB案件が無効になるので、再度loadを実行してもらうために通知される。
+load完了から１時間以上経つとRTB案件が無効になるので、再度loadを実行してもらうために通知されます。
 ***
 
 ## Advanced Listner
@@ -212,7 +228,7 @@ load完了から１時間以上経つとRTB案件が無効になるので、再�
 ~~~objective-c
 - (void)vampLoadStart:(NSString *)placementId adnwName:(NSString *)adnwName;
 ~~~
-アドネットワークごとの広告取得が開始されたときに通知する。
+アドネットワークごとの広告取得が開始されたときに通知されます。
 ***
 
 #### vampLoadResult
@@ -220,7 +236,7 @@ load完了から１時間以上経つとRTB案件が無効になるので、再�
 - (void)vampLoadResult:(NSString *)placementId success:(BOOL)success
  adnwName:(NSString *)adnwName message:(NSString *)message;
 ~~~
-アドネットワークごとの広告取得結果を通知する。（success,failedどちらも通知）
+アドネットワークごとの広告取得結果を通知します。（success,failedどちらも通知）
 
 この通知をもとにshowしないようご注意ください。showする判定は、onReceiveを受け取ったタイミングで判断ください。
 ***
