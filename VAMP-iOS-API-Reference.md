@@ -165,7 +165,7 @@ showで広告を表示する前に、load済みかどうかを確認するため
 広告を表示します。※動画が再生されます。
 ***
 
-##VAMPDelegate Protocol
+## VAMPDelegate Protocol
 #### vampDidReceive
 ~~~objective-c
 - (void)vampDidReceive:(NSString *)placementId adnwName:(NSString *)adnwName;
@@ -238,5 +238,5 @@ load完了から１時間以上経つとRTB案件が無効になるので、再�
 ~~~
 アドネットワークごとの広告取得結果を通知します。（success,failedどちらも通知）
 
-この通知をもとにshowしないようご注意ください。showする判定は、onReceiveを受け取ったタイミングで判断ください。
+この通知をもとにshowしないようご注意ください。showする判定は、vampDidReceiveを受け取ったタイミングで判断ください。
 ***
