@@ -1,6 +1,6 @@
 * [最新ReleaseNote](https://github.com/AdGeneration/VAMP-iOS-SDK/releases)
-* 対象OSバージョン：iOS 7.1以降
-* 対象Xcodeバージョン：Xcode 8以降
+* 対象OSバージョン：iOS 8.0以降
+* 対象Xcodeバージョン：Xcode 9以降
 
 ## SDKインストール手順
 
@@ -21,6 +21,8 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 	* AppLovinSDK.framework
 * AdMob
 	* GoogleMobileAds.framework
+* Facebook Audience Network
+	* FBAudienceNetwork.framework
 * maio
 	* Maio.framework
 * UnityAds
@@ -65,6 +67,12 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - SystemConfiguration
 - UIKit
 - WebKit (Optional)
+
+#### FBAudienceNetwork.framework
+
+- AdSupport
+- StoreKit
+- CoreMotion
 
 #### Maio.framework
 
