@@ -16,6 +16,11 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
+Xcode9からドラッグ&ドロップしてもフレームワークを認識しないケースがあります。
+その際には、以下のLinked Frameworks and Librariesに追加されているかご確認ください。 
+追加されていなければ、＋ボタンより追加してください。
+![Linked Frameworks and Libraries](wiki/images/xcode_linkedframeworks.png)
+
 ### 2. 接続先アドネットワークSDKのインストール
 * AppLovin
 	* AppLovinSDK.framework
