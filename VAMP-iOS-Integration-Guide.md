@@ -18,8 +18,8 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 Xcode9からドラッグ&ドロップしてもフレームワークを認識しないケースがあります。
 その際には、以下のLinked Frameworks and Librariesに追加されているかご確認ください。 
-追加されていなければ、＋ボタンより追加してください。
 ![Linked Frameworks and Libraries](https://raw.githubusercontent.com/wiki/AdGeneration/VAMP-iOS-SDK/images/xcode_linkedframeworks.png)
+frameworkが追加されていなければ、＋ボタンより追加してください。
 
 ### 2. 接続先アドネットワークSDKのインストール
 * AppLovin
