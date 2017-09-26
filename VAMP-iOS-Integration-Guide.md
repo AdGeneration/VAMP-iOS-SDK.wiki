@@ -16,8 +16,8 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
-Xcode9からドラッグ&ドロップしてもフレームワークを認識しないケースがあります。
-その際には、以下のLinked Frameworks and Librariesに追加されているかご確認ください。 
+Xcode9からドラッグ&ドロップしてもフレームワークが認識されないケースがあります。
+その際には、以下のLinked Frameworks and Librariesに必要なフレームワークが全て追加されているかご確認ください。 
 ![Linked Frameworks and Libraries](https://raw.githubusercontent.com/wiki/AdGeneration/VAMP-iOS-SDK/images/xcode_linkedframeworks.png)
 frameworkが追加されていなければ、＋ボタンより追加してください。
 
