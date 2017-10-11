@@ -30,6 +30,10 @@ frameworkが追加されていなければ、＋ボタンより追加してく�
 	* FBAudienceNetwork.framework
 * maio
 	* Maio.framework
+* nend
+	* NendAd.embeddedframework
+* Tapjoy
+	* Tapjoy.embeddedframework
 * UnityAds
 	* UnityAds.framework
 * Vungle
@@ -82,6 +86,43 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 #### Maio.framework
 
 なし
+
+#### NendAd.framework
+
+- AdSupport.framework
+- Security.framework
+- ImageIO.framework
+- AVFoundation.framework
+- CoreMedia.framework
+- SystemConfiguration.framework
+- WebKit.framework
+
+#### Tapjoy.framework
+
+- AdSupport
+- CFNetwork
+- CoreData
+- CoreGraphics
+- CoreLocation (SDK 11.9.0 以降ではオプション)
+- CoreMotion
+- CoreTelephony (古いバージョンのiOSと互換性が必要な場合はオプション)
+- Foundation
+- ImageIO.framework (SDK 11.10 以降)
+- libc++
+- libsqlite3.0
+- libxml2
+- libz
+- MapKit
+- MediaPlayer
+- MessageUI (SDK 11.9.0 以降では不要)
+- MobileCoreServices
+- PassKit (古いバージョンのiOSと互換性が必要な場合はオプション)
+- QuartzCore
+- Security
+- StoreKit (古いバージョンのiOSと互換性が必要な場合はオプション)
+- SystemConfiguration
+- UIKit
+- WebKit
 
 #### UnityAds.framework
 
