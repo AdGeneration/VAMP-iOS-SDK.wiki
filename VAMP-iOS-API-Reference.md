@@ -1,6 +1,6 @@
-Version： v1.2.4
+Version： v1.3.0
 
-対応OS： 7.1以降
+対応OS： 8.0以降
 ## API Reference
 - VAMP Class
     - Methods
@@ -41,9 +41,9 @@ Version： v1.2.4
 
 ストアに申請する際はコメントアウトかfalseに設定してください。
 
-各アドネットワークのテストモードと連動します。（対象:AppLovin、maio、UnityAds）
+各アドネットワークのテストモードと連動します。（対象: AdMob、AppLovin、FAN、maio、nend、UnityAds）
 
-在庫切れにはなりませんが、UnityAdsのみフリクエンシーキャップが掛かります。
+在庫切れにはなりませんが、AppLovin、UnityAdsのみフリクエンシーキャップが掛かります。
 
 デフォルトはNO。RTB案件は配信されません。
 ***
@@ -61,7 +61,7 @@ Version： v1.2.4
 ~~~
 ログを詳細に出力するデバッグモードを設定します。
 
-各アドネットワークのデバッグモードと連動します。（対象:AppVador、AppLovin、UnityAds）
+各アドネットワークのデバッグモードと連動します。（対象:AppLovin、nend、UnityAds、Tapjoy）
 
 デフォルトはNO。
 ***
@@ -101,7 +101,7 @@ VAMPのSDKバージョンを返却します。例）v1.2.1
 ~~~
 対応OSバージョンを返却。返却されたOSバージョン以上で動作します。
 
-例）7.0
+例）8.0
 ***
 
 #### isSupportedOSVersion
