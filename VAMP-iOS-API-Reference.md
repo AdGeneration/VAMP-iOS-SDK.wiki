@@ -203,17 +203,7 @@ showで広告を表示する前に、load済みかどうかを確認するため
 ~~~
 広告が表示できないときに通知されます。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）
 #### VAMP.VAMPError
-|コード|内容|
-|---|---|
-|VAMPErrorCodeUnknown|不明なエラー（起動元アプリと接続できなくなった場合など）|
-|VAMPErrorCodeServerError|サーバー間通信エラー|
-|VAMPErrorCodeNoAdnetwork|配信可能なアドネットワークがない|
-|VAMPErrorCodeNeedConnection|通信不通|
-|VAMPErrorCodeMediationTimeout|タイムアウト|
-|VAMPErrorCodeUserCancel|ユーザ都合の途中終了|
-|VAMPErrorCodeNoAdStock|広告在庫が無い。またはアドネットワーク側エラー。|
-|VAMPErrorCodeAdnetworkError|アドネットワーク側のエラー|
-|VAMPErrorCodeNotSupportedOsVersion|非対応OSバージョン。added on 2017-07-27 SDK1.2.2|
+[エラーコード一覧](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Errors)
 ***
 
 #### vampDidExpired
