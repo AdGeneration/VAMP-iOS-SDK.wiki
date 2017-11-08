@@ -39,11 +39,12 @@ frameworkが追加されていなければ、＋ボタンより追加してく�
 * Vungle
 	* VungleSDK.framework
 
-### 2-1. RTB配信Player
-* ADGPlayer
-	* ADGPlayer.framework
+### ~~2-1. RTB配信Player~~
+~~* ADGPlayer~~
+~~* ADGPlayer.framework~~
 
-※ADGPlayerはVAMP SDK v1.0.3から追加されました。RTB配信のために必要となります。
+~~※ADGPlayerはVAMP SDK v1.0.3から追加されました。RTB配信のために必要となります。~~
+※ADGPlayerはVAMP SDK v2.0.0からVAMP SDKにソースコードがマージされたので不要となります。
 
 ### 3. その他frameworkの追加
 
