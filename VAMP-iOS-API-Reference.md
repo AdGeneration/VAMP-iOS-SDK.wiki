@@ -167,6 +167,8 @@ showで広告を表示する前に、load済みかどうかを確認するため
 - (BOOL)show;
 ~~~
 広告を表示します。※動画が再生されます。
+
+※showを実行したら、vampDidCloseを受け取るまではloadを実行しないでください。
 ***
 
 ## VAMPDelegate Protocol
@@ -187,9 +189,9 @@ showで広告を表示する前に、load済みかどうかを確認するため
 
 アドネットワークによって発生タイミングが異なります。 
 
-動画再生が完了したタイミングで発生：maio、AppVador
+通常は動画再生が完了したタイミングで発生しますが、
 
-エンドカードを閉じた際に発生：AppLovin、UnityAds
+エンドカードを閉じた時に発生するのはAppLovin、UnityAds、Vungleです。
 ***
 
 #### vampDidClose
