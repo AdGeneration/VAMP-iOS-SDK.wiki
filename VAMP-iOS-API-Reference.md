@@ -109,7 +109,7 @@ VAMPのSDKバージョンを返却します。例）v1.2.1
 + (BOOL)isSupportedOSVersion;
 ~~~
 サポート対象OSか確認できます。  
-※ add on v1.2.4
+※ added on v1.2.4
 
 #### initializeAdnwSDK
 ~~~objective-c
@@ -144,7 +144,7 @@ duration:秒単位で指定。最小4秒、最大60秒。デフォルトは10秒
 + (void)getCountryCode:(void (^)(NSString *countryCode))completionHandler;
 ~~~
 2文字の国コード(JP、USなど)を取得します。IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"が返却されます。  
-※ add on v1.2.4
+※ added on v1.2.4
 
 #### load
 ~~~objective-c
