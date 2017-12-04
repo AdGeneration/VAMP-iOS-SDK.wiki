@@ -191,7 +191,7 @@ showで広告を表示する前に、load済みかどうかを確認するため
 
 通常は動画再生が完了したタイミングで発生しますが、
 
-エンドカードを閉じた時に発生するのはAppLovin、UnityAds、Vungleです。
+エンドカードを閉じた時に発生するのはUnityAds、Vungleです。
 ***
 
 #### vampDidClose
