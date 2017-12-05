@@ -21,6 +21,12 @@ Xcode9からドラッグ&ドロップしてもフレームワークが認識さ�
 ![Linked Frameworks and Libraries](https://raw.githubusercontent.com/wiki/AdGeneration/VAMP-iOS-SDK/images/xcode_linkedframeworks.png)
 frameworkが追加されていなければ、＋ボタンより追加してください。
 
+![Linked Resources](https://raw.githubusercontent.com/wiki/AdGeneration/VAMP-iOS-SDK/images/resource.png)
+
+また、SDK v2.0.1から閉じるボタンなどのリソースを配布形式に変更したので、
+
+Build PhasesのCopy Bundle ResourcesにVAMPResources.bundleが追加されているかご確認ください。
+
 ### 2. 接続先アドネットワークSDKのインストール
 iOSは全てのアドネットワークSDKを実装しなければビルド時にエラーとなりますが、
 
