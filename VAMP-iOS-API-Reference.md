@@ -145,6 +145,7 @@ duration:秒単位で指定。最小4秒、最大60秒。デフォルトは10秒
 + (void)getCountryCode:(void (^)(NSString *countryCode))completionHandler;
 ~~~
 2文字の国コード(JP、USなど)を取得します。IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"が返却されます。  
+[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)
 ※ added on v1.2.4
 
 #### load
