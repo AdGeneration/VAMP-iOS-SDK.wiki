@@ -1,4 +1,4 @@
-Version： v2.0.0
+Version： v2.0.3
 
 対応OS： 8.0以降
 ## API Reference
@@ -19,6 +19,7 @@ Version： v2.0.0
         - [load](#load)
         - [isReady](#isready)
         - [show](#show)
+        - [clearLoaded](#clearloaded)
 - VAMPDelegate Protocol
     - Callback Methods
         - [vampDidReceive](#vampdidreceive)
@@ -170,6 +171,13 @@ showで広告を表示する前に、load済みかどうかを確認するため
 
 ※showを実行したら、vampDidCloseを受け取るまではloadを実行しないでください。
 ***
+
+#### clearLoaded
+~~~objective-c
+- (void)clearLoaded;
+~~~
+準備済みの広告を破棄します。
+clearLoadedを実行した後、再度loadをしなければshowはできません。
 
 ## VAMPDelegate Protocol
 #### vampDidReceive
