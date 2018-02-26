@@ -83,7 +83,7 @@ Version： v2.0.4
 + (void)setGender:(VAMPGender)gender;
 ~~~
 アドネットワークSDKのユーザー属性ターゲティング機能に設定する性別。  
-kVAMPGenderMale：男性、kVAMPGenderFemale：女性  
+kVAMPGenderMale：男性、kVAMPGenderFemale：女性、kVAMPGenderUnknown：不明  
 対応アドネットワーク：AdMob、nend（v4.0.3以降）
 ***
 
