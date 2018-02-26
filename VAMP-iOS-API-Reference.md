@@ -1,4 +1,4 @@
-Version： v2.0.3
+Version： v2.0.4
 
 対応OS： 8.0以降
 ## API Reference
@@ -9,6 +9,8 @@ Version： v2.0.3
         - [setDebugMode](#setdebugmode)
         - [isDebugMode](#isdebugmode)
         - [setMediationTimeout](#setmediationtimeout)
+        - [setGender](#setgender)
+        - [setBirthday](#setbirthday)
         - [SDKVersion](#sdkversion)
         - [setPlacementId](#setplacementid)
         - [SDKVersion](#sdkversion)
@@ -80,6 +82,33 @@ Version： v2.0.3
 ~~~
 アドネットワーク側の広告取得を待つタイムアウト時間を設定します。
 秒単位で指定。最小5秒、最大60秒。デフォルトは15秒。
+***
+
+#### setGender
+~~~objective-c
++ (void)setGender:(VAMPGender)gender;
+~~~
+アドネットワークSDKのユーザー属性ターゲティング機能に設定する性別。
+kVAMPGenderMale：男性、kVAMPGenderFemale：女性
+対応アドネットワーク：AdMob、nend
+***
+
+#### setBirthday
+~~~objective-c
++ (void)setBirthday:(NSDate *)birthday;
+~~~
+アドネットワークSDKのユーザー属性ターゲティング機能に設定する誕生日。
+年、月、日で指定。
+~~~objective-c
+NSDateComponents *components = [NSDateComponents new];
+components.year = 1980;
+components.month = 2;
+components.day = 20;
+NSDate *birthday = [[[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian]
+dateFromComponents:components];
+[VAMP setBirthday:birthday];
+~~~
+対応アドネットワーク：AdMob、nend
 ***
 
 #### SDKVersion
