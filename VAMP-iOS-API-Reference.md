@@ -40,14 +40,10 @@ Version： v2.0.4
 ~~~objective-c
 + (void)setTestMode:(BOOL)enableTest;
 ~~~
-収益が発生しないテスト広告が配信されるようになります。
-
-ストアに申請する際はコメントアウトかfalseに設定してください。
-
-各アドネットワークのテストモードと連動します。（対象: AdMob、AppLovin、FAN、maio、nend、UnityAds）
-
-在庫切れにはなりませんが、AppLovin、UnityAdsのみフリクエンシーキャップが掛かります。
-
+収益が発生しないテスト広告が配信されるようになります。  
+ストアに申請する際はコメントアウトかfalseに設定してください。  
+各アドネットワークのテストモードと連動します。（対象: AdMob、AppLovin、FAN、maio、nend、UnityAds）  
+在庫切れにはなりませんが、AppLovin、UnityAdsのみフリクエンシーキャップが掛かります。  
 デフォルトはNO。RTB案件は配信されません。
 ***
 
@@ -62,10 +58,8 @@ Version： v2.0.4
 ~~~objective-c
 + (void)setDebugMode:(BOOL)enableDebug;
 ~~~
-ログを詳細に出力するデバッグモードを設定します。
-
-各アドネットワークのデバッグモードと連動します。（対象:AppLovin、nend、UnityAds、Tapjoy）
-
+ログを詳細に出力するデバッグモードを設定します。  
+各アドネットワークのデバッグモードと連動します。（対象:AppLovin、nend、UnityAds、Tapjoy）  
 デフォルトはNO。
 ***
 
@@ -80,7 +74,7 @@ Version： v2.0.4
 ~~~objective-c
 + (void)setMediationTimeout:(float)timeout;
 ~~~
-アドネットワーク側の広告取得を待つタイムアウト時間を設定します。
+アドネットワーク側の広告取得を待つタイムアウト時間を設定します。  
 秒単位で指定。最小5秒、最大60秒。デフォルトは15秒。
 ***
 
@@ -88,16 +82,16 @@ Version： v2.0.4
 ~~~objective-c
 + (void)setGender:(VAMPGender)gender;
 ~~~
-アドネットワークSDKのユーザー属性ターゲティング機能に設定する性別。
-kVAMPGenderMale：男性、kVAMPGenderFemale：女性
-対応アドネットワーク：AdMob、nend
+アドネットワークSDKのユーザー属性ターゲティング機能に設定する性別。  
+kVAMPGenderMale：男性、kVAMPGenderFemale：女性  
+対応アドネットワーク：AdMob、nend（v4.0.3以降）
 ***
 
 #### setBirthday
 ~~~objective-c
 + (void)setBirthday:(NSDate *)birthday;
 ~~~
-アドネットワークSDKのユーザー属性ターゲティング機能に設定する誕生日。
+アドネットワークSDKのユーザー属性ターゲティング機能に設定する誕生日。  
 年、月、日で指定。
 ~~~objective-c
 NSDateComponents *components = [NSDateComponents new];
@@ -108,7 +102,7 @@ NSDate *birthday = [[[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIde
 dateFromComponents:components];
 [VAMP setBirthday:birthday];
 ~~~
-対応アドネットワーク：AdMob、nend
+対応アドネットワーク：AdMob、nend（v4.0.3以降）
 ***
 
 #### SDKVersion
@@ -129,8 +123,7 @@ VAMPのSDKバージョンを返却します。例）v1.2.1
 ~~~objective-c
 + (float)SupportedOSVersion;
 ~~~
-対応OSバージョンを返却。返却されたOSバージョン以上で動作します。
-
+対応OSバージョンを返却。返却されたOSバージョン以上で動作します。  
 例）8.0
 ***
 
@@ -149,23 +142,19 @@ VAMPのSDKバージョンを返却します。例）v1.2.1
 - (void)initializeAdnwSDK:(NSString *)placementId 
 initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duration;
 ~~~
-アプリ起動時にアドネットワークのSDKを初期化します。
-
-duration:秒単位で指定。最小4秒、最大60秒。デフォルトは10秒。
-
-（対象:AppLovin、maio、nend、UnityAds、Vungle、Tapjoy）
-
-1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。
-
+アプリ起動時にアドネットワークのSDKを初期化します。  
+duration:秒単位で指定。最小4秒、最大60秒。デフォルトは10秒。  
+（対象:AppLovin、maio、nend、UnityAds、Vungle、Tapjoy）  
+1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。  
 1アプリにつき1回だけ実行してください。
 
 #### VAMPInitializeState
 |コード|内容|
 |---|---|
-|kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替えます（Wi-Fi:ALL、キャリア回線:WEIGHT）|
+|kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替えます<br>（Wi-Fi:ALL、キャリア回線:WEIGHT）|
 |kVAMPInitializeStateWEIGHT|配信比率が高いものをひとつ初期化します|
 |kVAMPInitializeStateALL|全アドネットワークを初期化します|
-|kVAMPInitializeStateWIFIONLY|Wi-Fi接続時のみ全アドネットワークの初期化を実行します。added on 2017-07-27 SDK1.2.2|
+|kVAMPInitializeStateWIFIONLY|Wi-Fi接続時のみ全アドネットワークの初期化を実行します。<br>added on 2017-07-27 SDK1.2.2|
 ※デフォルトはAUTO。
 ***
 
