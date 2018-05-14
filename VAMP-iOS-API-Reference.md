@@ -1,37 +1,38 @@
-Version： v2.0.4
+Version： v3.0.0
 
 対応OS： 8.0以降
 ## API Reference
 - VAMP Class
-    - Methods
-        - [setTestMode](#settestmode)
-        - [isTestMode](#istestmode)
-        - [setDebugMode](#setdebugmode)
-        - [isDebugMode](#isdebugmode)
-        - [setMediationTimeout](#setmediationtimeout)
-        - [setGender](#setgender)
-        - [setBirthday](#setbirthday)
-        - [SDKVersion](#sdkversion)
-        - [setPlacementId](#setplacementid)
-        - [SDKVersion](#sdkversion)
-        - [SupportedOSVersion](#supportedosversion)
-        - [isSupprtedOSVersion](#issupportedosversion)
-        - [initializeAdnwSDK](#initializeadnwsdk)
-        - [getCountryCode](#getcountrycode)
-        - [load](#load)
-        - [isReady](#isready)
-        - [show](#show)
-        - [clearLoaded](#clearloaded)
+    - Methods  
+        [+ setTestMode](#settestmode)  
+        [+ isTestMode](#istestmode)  
+        [+ setDebugMode](#setdebugmode)  
+        [+ isDebugMode](#isdebugmode)  
+        [+ setMediationTimeout](#setmediationtimeout)  
+        [+ setGender](#setgender)  
+        [+ setBirthday](#setbirthday)  
+        [+ SDKVersion](#sdkversion)  
+        [- setPlacementId](#setplacementid)  
+        [+ SupportedOSVersion](#supportedosversion)  
+        [+ isSupprtedOSVersion](#issupportedosversion)  
+        [- initializeAdnwSDK](#initializeadnwsdk)  
+        [+ getCountryCode](#getcountrycode)  
+        [- load](#load)  
+        [- preload](#preload)  
+        [- isReady](#isready)  
+        [- show](#show)  
+        [- clearLoaded (deprecated)](#clearloadeddeprecated)  
 - VAMPDelegate Protocol
-    - Callback Methods
-        - [vampDidReceive](#vampdidreceive)
-        - [vampDidComplete](#vampdidcomplete)
-        - [vampDidClose](#vampdidclose)
-        - [vampDidFail](#vampdidfail)
-        - [vampDidExpired](#vampdidexpired)
-- Advanced Listner
-    - [vampLoadStart](#vamploadstart)
-    - [vampLoadResult](#vamploadresult)
+    - Callback Methods  
+        [- vampDidReceive](#vampdidreceive)  
+        [- vampDidComplete](#vampdidcomplete)  
+        [- vampDidClose](#vampdidclose)  
+        [- vampDidFail (deprecated)](#vampdidfaildeprecated)  
+        [- didFailToLoadWithError](#didfailtoloadwitherror)  
+        [- didFailToShowWithError](#didfailtoshowwitherror)  
+        [- vampDidExpired](#vampdidexpired)  
+        [- vampLoadStart](#vamploadstart)  
+        [- vampLoadResult](#vamploadresult)  
 
 ***
 ### Methods
@@ -42,9 +43,9 @@ Version： v2.0.4
 ~~~
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際はコメントアウトかfalseに設定してください。  
-各アドネットワークのテストモードと連動します。（対象: AdMob、AppLovin、FAN、maio、nend、UnityAds）  
-在庫切れにはなりませんが、AppLovin、UnityAdsのみフリクエンシーキャップが掛かります。  
-デフォルトはNO。RTB案件は配信されません。
+各アドネットワークのテストモードと連動します。  
+対象: AdMob、AppLovin、FAN、maio、nend、UnityAds  
+デフォルトはNO。テストモードの場合はRTB案件は配信されません。
 ***
 
 #### isTestMode
@@ -59,7 +60,8 @@ Version： v2.0.4
 + (void)setDebugMode:(BOOL)enableDebug;
 ~~~
 ログを詳細に出力するデバッグモードを設定します。  
-各アドネットワークのデバッグモードと連動します。（対象:AppLovin、nend、UnityAds、Tapjoy）  
+各アドネットワークのデバッグモードと連動します。  
+対象:RTB、AppLovin、FAN、nend、UnityAds、Vungle、Tapjoy  
 デフォルトはNO。
 ***
 
@@ -67,14 +69,14 @@ Version： v2.0.4
 ~~~objective-c
 + (BOOL)isDebugMode;
 ~~~
-ログを詳細に出力するデバッグモードがONかOFFかを返却します。
+ログを詳細に出力するデバッグモードが設定状況を返却します。
 ***
 
 #### setMediationTimeout
 ~~~objective-c
 + (void)setMediationTimeout:(float)timeout;
 ~~~
-アドネットワーク側の広告取得を待つタイムアウト時間を設定します。  
+アドネットワーク側の広告取得を待つタイムアウト時間を設定します。
 秒単位で指定。最小5秒、最大60秒。デフォルトは15秒。
 ***
 
@@ -83,8 +85,8 @@ Version： v2.0.4
 + (void)setGender:(VAMPGender)gender;
 ~~~
 アドネットワークSDKのユーザー属性ターゲティング機能に設定する性別。  
-kVAMPGenderMale：男性、kVAMPGenderFemale：女性、kVAMPGenderUnknown：不明  
-対応アドネットワーク：AdMob、nend（v4.0.3以降）
+kVAMPGenderMale：男性、kVAMPGenderFemale：女性  
+対応アドネットワーク：AdMob、nend
 ***
 
 #### setBirthday
@@ -92,7 +94,7 @@ kVAMPGenderMale：男性、kVAMPGenderFemale：女性、kVAMPGenderUnknown：不
 + (void)setBirthday:(NSDate *)birthday;
 ~~~
 アドネットワークSDKのユーザー属性ターゲティング機能に設定する誕生日。  
-年、月、日で指定。
+年、月、日で指定。  
 ~~~objective-c
 NSDateComponents *components = [NSDateComponents new];
 components.year = 1980;
@@ -102,7 +104,7 @@ NSDate *birthday = [[[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIde
 dateFromComponents:components];
 [VAMP setBirthday:birthday];
 ~~~
-対応アドネットワーク：AdMob、nend（v4.0.3以降）
+対応アドネットワーク：AdMob、nend
 ***
 
 #### SDKVersion
@@ -131,7 +133,7 @@ VAMPのSDKバージョンを返却します。例）v1.2.1
 ~~~objective-c
 + (BOOL)isSupportedOSVersion;
 ~~~
-サポート対象OSか確認できます。  
+サポートされる対象OSが確認できます。
 ※ added on v1.2.4
 
 #### initializeAdnwSDK
@@ -139,22 +141,23 @@ VAMPのSDKバージョンを返却します。例）v1.2.1
 - (void)initializeAdnwSDK:(NSString *)placementId;
 ~~~
 ~~~objective-c
-- (void)initializeAdnwSDK:(NSString *)placementId 
+- (void)initializeAdnwSDK:(NSString *)placementId
 initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duration;
 ~~~
-アプリ起動時にアドネットワークのSDKを初期化します。  
+アプリ起動時にアドネットワークのSDKを初期化します。
+
 duration:秒単位で指定。最小4秒、最大60秒。デフォルトは10秒。  
-（対象:AppLovin、maio、nend、UnityAds、Vungle、Tapjoy）  
+対象:AppLovin、maio、nend、UnityAds、Vungle、Tapjoy  
 1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。  
 1アプリにつき1回だけ実行してください。
 
 #### VAMPInitializeState
 |コード|内容|
 |---|---|
-|kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替えます<br>（Wi-Fi:ALL、キャリア回線:WEIGHT）|
+|kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替えます（Wi-Fi:ALL、キャリア回線:WEIGHT）|
 |kVAMPInitializeStateWEIGHT|配信比率が高いものをひとつ初期化します|
 |kVAMPInitializeStateALL|全アドネットワークを初期化します|
-|kVAMPInitializeStateWIFIONLY|Wi-Fi接続時のみ全アドネットワークの初期化を実行します。<br>added on 2017-07-27 SDK1.2.2|
+|kVAMPInitializeStateWIFIONLY|Wi-Fi接続時のみ全アドネットワークの初期化を実行します。added on 2017-07-27 SDK1.2.2|
 ※デフォルトはAUTO。
 ***
 
@@ -162,7 +165,9 @@ duration:秒単位で指定。最小4秒、最大60秒。デフォルトは10秒
 ~~~objective-c
 + (void)getCountryCode:(void (^)(NSString *countryCode))completionHandler;
 ~~~
-2文字の国コード(JP、USなど)を取得します。IPから国を判別できなかった、リクエストがタイムアウトしたなど、正常に値が返せないケースは"99"が返却されます。  
+2文字の国コード(JP、USなど)を取得します。  
+IPから国を判別できなかった、リクエストがタイムアウトしたなど、  
+正常に値が返せない場合は"99"が返却されます。  
 [UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)
 ※ added on v1.2.4
 
@@ -170,15 +175,26 @@ duration:秒単位で指定。最小4秒、最大60秒。デフォルトは10秒
 ~~~objective-c
 - (void)load;
 ~~~
-再生する動画を準備します。
-
+広告を取得開始  
 ※各アドネットワークに在庫の確認、動画ファイルやエンドカード素材のダウンロードなど
+***
+
+#### preload
+~~~objective-c
+- (void)preload;
+~~~
+新規追加 v3.0〜   
+事前に広告を取得  
+広告を取得するのに時間がかかるため（動画ファイル、プレイアブルのダウンロード）、  
+事前に在庫を確保しておき、ユーザーに待ち時間無く広告を表示するための機能。  
+※loadとの違いとして、preloadを実行した結果（vampLoadResult、vampFailedToLoadなど）はリスナーで受け取ることはできません。
 ***
 
 #### isReady
 ~~~objective-c
 - (BOOL)isReady;
 ~~~
+広告表示する準備が完了しているか確認する。  
 showで広告を表示する前に、load済みかどうかを確認するためのメソッドです。
 ***
 
@@ -186,17 +202,17 @@ showで広告を表示する前に、load済みかどうかを確認するため
 ~~~objective-c
 - (BOOL)show;
 ~~~
-広告を表示します。※動画が再生されます。
-
-※showを実行したら、vampDidCloseを受け取るまではloadを実行しないでください。
+広告を表示します。※動画が再生されます。  
+※showを実行すると、vampDidCloseを受け取るまではloadを実行しないでください。
 ***
 
-#### clearLoaded
+#### clearLoaded(deprecated)
 ~~~objective-c
 - (void)clearLoaded;
 ~~~
-準備済みの広告を破棄します。
-clearLoadedを実行した後、再度loadをしなければshowはできません。
+準備済みの広告を破棄します。  
+~~clearLoadedを実行した後、再度loadをしなければshowはできません。~~  
+※ v3.0以降では、クリアせずに再load可能になったので廃止（deprecated）。
 
 ## VAMPDelegate Protocol
 #### vampDidReceive
@@ -210,14 +226,10 @@ clearLoadedを実行した後、再度loadをしなければshowはできませ�
 ~~~objective-c
 - (void)vampDidComplete:(NSString *)placementId response:(NSDictionary *)response;
 ~~~
-動画再生が完了すると通知されます。インセンティブを付与する判定基準となります。
-
-※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。
-
-アドネットワークによって発生タイミングが異なります。 
-
-通常は動画再生が完了したタイミングで発生しますが、
-
+インセンティブ付与OK。  
+※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。  
+アドネットワークによって発生タイミングが異なります。  
+通常は動画再生が完了したタイミングで発生しますが、  
 エンドカードを閉じた時に発生するのはUnityAds、Vungleです。
 ***
 
@@ -225,16 +237,33 @@ clearLoadedを実行した後、再度loadをしなければshowはできませ�
 ~~~objective-c
 - (void)vampDidClose:(NSString *)placementId response:(NSDictionary *)response;
 ~~~
-動画プレーヤー、エンドカードが閉じられたタイミングで通知されます。
-
+広告（動画プレーヤー、エンドカード）が閉じられたタイミングで通知されます。  
 ※ユーザキャンセルなども含むので、インセンティブ付与はvampDidCompleteで判定すること
 ***
+#### VAMP.VAMPError
+[エラーコード一覧](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Errors)
+***
 
-#### vampDidFail
+#### didFailToLoadWithError
+~~~objective-c
+- (void)vamp:(VAMP *)vamp didFailToLoadWithError:(VAMPError *)error withPlacementId:(nullable NSString *)placementId;
+~~~
+広告取得エラー
+
+#### didFailToShowWithError
+~~~objective-c
+- (void)vamp:(VAMP *)vamp didFailToShowWithError:(VAMPError *)error withPlacementId:(NSString *)placementId;
+~~~
+広告表示エラー
+
+
+#### vampDidFail(deprecated)
 ~~~objective-c
 - (void)vampDidFail:(NSString *)placementId error:(VAMPError *)error;
 ~~~
-広告が表示できないときに通知されます。（全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど）
+広告が表示できないときに通知されます。  
+全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど  
+v3.0でvampFailedToLoadとvampFailedToShowに変更されたので廃止予定。
 #### VAMP.VAMPError
 [エラーコード一覧](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Errors)
 ***
@@ -246,7 +275,6 @@ clearLoadedを実行した後、再度loadをしなければshowはできませ�
 load完了から１時間以上経つとRTB案件が無効になるので、再度loadを実行してもらうために通知されます。
 ***
 
-## Advanced Listner
 #### vampLoadStart
 ~~~objective-c
 - (void)vampLoadStart:(NSString *)placementId adnwName:(NSString *)adnwName;
@@ -257,9 +285,11 @@ load完了から１時間以上経つとRTB案件が無効になるので、再�
 #### vampLoadResult
 ~~~objective-c
 - (void)vampLoadResult:(NSString *)placementId success:(BOOL)success
- adnwName:(NSString *)adnwName message:(NSString *)message;
+adnwName:(NSString *)adnwName message:(NSString *)message;
 ~~~
-アドネットワークごとの広告取得結果を通知します。（success,failedどちらも通知）
-
-この通知をもとにshowしないようご注意ください。showする判定は、vampDidReceiveを受け取ったタイミングで判断ください。
+アドネットワークごとの広告取得結果を通知します。  
+~~この通知をもとにshowしないようご注意ください。~~  
+~~showする判定は、vampDidReceiveを受け取ったタイミングで判断ください。~~  
+※v3.0以降はonLoadResultのsuccessで表示判定可能
 ***
+

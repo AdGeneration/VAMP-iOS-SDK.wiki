@@ -16,24 +16,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
-Xcode9からドラッグ&ドロップしてもフレームワークが認識されないケースがあります。
-その際には、以下のLinked Frameworks and Librariesに必要なフレームワークが全て追加されているかご確認ください。 
-![Linked Frameworks and Libraries](https://raw.githubusercontent.com/wiki/AdGeneration/VAMP-iOS-SDK/images/xcode_linkedframeworks.png)
-frameworkが追加されていなければ、＋ボタンより追加してください。
-
-![Linked Resources](https://raw.githubusercontent.com/wiki/AdGeneration/VAMP-iOS-SDK/images/resource.png)
-
-また、SDK v2.0.1から閉じるボタンなどのリソースを配布形式に変更したので、
-
-Build PhasesのCopy Bundle ResourcesにVAMPResources.bundleが追加されているかご確認ください。
-
 ### 2. 接続先アドネットワークSDKのインストール
-iOSは全てのアドネットワークSDKを実装しなければビルド時にエラーとなりますが、
-
-組み込まないアドネットワークをお伝えいただければ、特定のアドネットワークSDKのみで
-
-ビルドできるようにしたSDKを個別にお渡しいたします。
-
 * AppLovin
 	* AppLovinSDK.framework
 * AdMob
@@ -53,7 +36,7 @@ iOSは全てのアドネットワークSDKを実装しなければビルド時�
 
 ### ~~2-1. RTB配信Player~~
 ~~* ADGPlayer~~
-~~* ADGPlayer.framework~~
+	~~* ADGPlayer.framework~~
 
 ~~※ADGPlayerはVAMP SDK v1.0.3から追加されました。RTB配信のために必要となります。~~
 ※ADGPlayerはVAMP SDK v2.0.0からVAMP SDKにソースコードがマージされたので不要となります。
@@ -298,12 +281,17 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 広告のロードが成功したタイミングで呼び出されます。
 
 #### 失敗
-
+vampDidFailはv3.0.0からdeprecated
 ```
-- (void)vampDidFail:(NSString *)placementId error:(VAMPError *)error;
+~~ - (void)vampDidFail:(NSString *)placementId error:(VAMPError *)error;~~
+// 全アドネットワークにおいて広告が取得できなかったときに通知  
+- (void)vamp:(VAMP *)vamp didFailToLoadWithError:(VAMPError *)error withPlacementId:(NSString *)placementId  
+
+// 広告の表示に失敗したときに通知  
+- (void)vamp:(VAMP *)vamp didFailToShowWithError:(VAMPError *)error withPlacementId:(NSString *)placementId
 ```
 
-広告のロードに失敗したタイミングで呼び出されます。
+失敗した際に呼び出されます。
 
 - VAMPErrorCodeUnknown:不明なエラー（起動元アプリと接続できなくなった場合など）
 - VAMPErrorCodeServerError:サーバー間通信エラー
@@ -348,8 +336,11 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 adnwName:(NSString *)adnwName message:(NSString *)message;
 ```
 
-アドネットワーク毎の広告取得結果を通知する。（success,failedどちらも通知）
-この通知をもとにshowしないようご注意ください。showする判定は、onReceiveを受け取ったタイミングで判断ください。
+アドネットワーク毎の広告取得結果を通知。（success,failedどちらも通知）  
+失敗しても、次のアドネットワークがあれば、広告取得を試みます。  
+最終的に全てのアドネットワークの広告在庫が無ければ  
+vampDidFailedToLoadのNO_ADSTOCKが通知されるので、ここで処理を止めないでください。  
+~~この通知をもとにshowしないようご注意ください。showする判定は、onReceiveを受け取ったタイミングで判断ください。~~
 
 #### 期限切れ
 `- (void)vampDidExpired:(NSString *)placementId;`
