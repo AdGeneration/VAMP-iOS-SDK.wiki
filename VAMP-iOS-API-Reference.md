@@ -146,7 +146,7 @@ initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duratio
 ~~~
 アプリ起動時にアドネットワークのSDKを初期化します。
 
-duration:秒単位で指定。最小4秒、最大60秒。デフォルトは10秒。  
+duration: アドネットワークSDKを呼び出す間隔（秒単位で指定）。最小4秒、最大60秒。デフォルトは10秒。  
 対象:AppLovin、maio、nend、UnityAds、Vungle、Tapjoy  
 1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。  
 1アプリにつき1回だけ実行してください。
