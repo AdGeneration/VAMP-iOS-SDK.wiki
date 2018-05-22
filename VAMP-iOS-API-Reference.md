@@ -1,4 +1,4 @@
-Version： v3.0.0
+Version： v3.0.1
 
 対応OS： 8.0以降
 ## API Reference
@@ -8,6 +8,7 @@ Version： v3.0.0
         [+ isTestMode](#istestmode)  
         [+ setDebugMode](#setdebugmode)  
         [+ isDebugMode](#isdebugmode)  
+        [+ isEUAccess](#iseuaccess)  
         [+ setMediationTimeout](#setmediationtimeout)  
         [+ setGender](#setgender)  
         [+ setBirthday](#setbirthday)  
@@ -72,6 +73,16 @@ Version： v3.0.0
 ログを詳細に出力するデバッグモードが設定状況を返却します。
 ***
 
+#### isEUAccess
+~~~objective-c
++ (void)isEUAccess:(void (^)(BOOL access))completionHandler;
+~~~
+EU圏アクセス判定（trueならEU圏からのアクセス）。  
+IPを元に以下の国からのアクセスかを判定します。  
+ベルギーBE, ブルガリアBG, チェコCZ, デンマークDK,ドイツDE, エストニアEE, アイルランドIE, ギリシャGR, スペインES, フランスFR, クロアチアHR, イタリアIT, キプロスCY, ラトビアLV, リトアニアLT, ルクセンブルクLU, ハンガリーHU, マルタMT, オランダNL, オーストリアAT, ポーランドPL, ポルトガルPT, ルーマニアRO, スロベニアSI, スロバキアSK, フィンランドFI, スウェーデンSE, イギリスGB、アイスランドIS、リヒテンシュタインLI、ノルウエーNO、ギアナGF、ポリネシアPF、フランス領南方・南極地域TF、サン・マルタン（フランス領）MF、シント・マールテン（オランダ領）SX、イギリス領ヴァージン諸島VG、イギリス領インド洋地域IO  
+※IPから国が判別できなかった場合もtrueに判定されます。
+***
+
 #### setMediationTimeout
 ~~~objective-c
 + (void)setMediationTimeout:(float)timeout;
@@ -86,7 +97,7 @@ Version： v3.0.0
 ~~~
 アドネットワークSDKのユーザー属性ターゲティング機能に設定する性別。  
 kVAMPGenderMale：男性、kVAMPGenderFemale：女性  
-対応アドネットワーク：AdMob、nend
+対応アドネットワーク：~~AdMob~~（v7.31.0でdeprecated）、nend
 ***
 
 #### setBirthday
@@ -104,7 +115,7 @@ NSDate *birthday = [[[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIde
 dateFromComponents:components];
 [VAMP setBirthday:birthday];
 ~~~
-対応アドネットワーク：AdMob、nend
+対応アドネットワーク：~~AdMob~~、nend
 ***
 
 #### SDKVersion
