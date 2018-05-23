@@ -259,7 +259,9 @@ showで広告を表示する前に、load済みかどうかを確認するため
 ~~~objective-c
 - (void)vamp:(VAMP *)vamp didFailToLoadWithError:(VAMPError *)error withPlacementId:(nullable NSString *)placementId;
 ~~~
-広告取得エラー
+広告取得エラー  
+広告取得時のタイムアウトや、全てのアドネットワークの在庫が無い(フリクエンシーキャップ含む)。   
+EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生します。2018-05-23現在 ※将来変更するかもしれません
 
 #### didFailToShowWithError
 ~~~objective-c
