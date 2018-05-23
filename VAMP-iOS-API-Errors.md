@@ -3,7 +3,7 @@
 |---|---|---|
 |VAMPErrorCodeUnknown|不明なエラー|起動元アプリと接続できなくなった場合。|
 |VAMPErrorCodeServerError|サーバー間通信エラー|アドジェネのサーバーでエラーが発生しているので、お問合せください。広告枠IDを存在しないものにすると発生します。|
-|VAMPErrorCodeNoAdnetwork|配信可能なアドネットワークがない|アドジェネ管理画面でアドネットワークの配信がONになっているかご確認ください。|
+|VAMPErrorCodeNoAdnetwork|配信可能なアドネットワークがない|アドジェネ管理画面でアドネットワークの配信がONになっていない、またはEU圏からのアクセスの場合（GDPR）発生します。|
 |VAMPErrorCodeNeedConnection|通信不通|ネットワークに接続できない状況（電波状況が悪い、機内モードなど）です。電波状況をご確認ください。|
 |VAMPErrorCodeMediationTimeout|タイムアウト|アドネットワークSDKから返答が得られず、１５秒経過した場合発生。デフォルト１５秒ですが、setMediationTimeoutで秒数を変更（５秒〜６０秒）できます。|
 |VAMPErrorCodeUserCancel|ユーザ都合の途中終了|AdMobなどで動画を途中でキャンセルできる場合に発生。|
