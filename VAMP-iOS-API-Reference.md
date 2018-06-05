@@ -1,4 +1,4 @@
-Version： v3.0.1
+Version： v3.0.2
 
 対応OS： 8.0以降
 ## API Reference
@@ -77,7 +77,7 @@ Version： v3.0.1
 ~~~objective-c
 + (void)isEUAccess:(void (^)(BOOL access))completionHandler;
 ~~~
-EU圏アクセス判定（trueならEU圏からのアクセス）。  
+EU圏アクセス判定をします（trueならEU圏からのアクセス）。  
 IPを元に以下の国からのアクセスかを判定します。  
 ベルギーBE, ブルガリアBG, チェコCZ, デンマークDK,ドイツDE, エストニアEE, アイルランドIE, ギリシャGR, スペインES, フランスFR, クロアチアHR, イタリアIT, キプロスCY, ラトビアLV, リトアニアLT, ルクセンブルクLU, ハンガリーHU, マルタMT, オランダNL, オーストリアAT, ポーランドPL, ポルトガルPT, ルーマニアRO, スロベニアSI, スロバキアSK, フィンランドFI, スウェーデンSE, イギリスGB、アイスランドIS、リヒテンシュタインLI、ノルウエーNO、ギアナGF、ポリネシアPF、フランス領南方・南極地域TF、サン・マルタン（フランス領）MF、シント・マールテン（オランダ領）SX、イギリス領ヴァージン諸島VG、イギリス領インド洋地域IO  
 ※IPから国が判別できなかった場合もtrueに判定されます。
@@ -95,7 +95,7 @@ IPを元に以下の国からのアクセスかを判定します。
 ~~~objective-c
 + (void)setGender:(VAMPGender)gender;
 ~~~
-アドネットワークSDKのユーザー属性ターゲティング機能に設定する性別。  
+アドネットワークSDKのユーザー属性ターゲティング機能に性別を設定します。  
 kVAMPGenderMale：男性、kVAMPGenderFemale：女性  
 対応アドネットワーク：~~AdMob~~（v7.31.0でdeprecated）、nend
 ***
@@ -168,7 +168,7 @@ duration: アドネットワークSDKを呼び出す間隔（秒単位で指定�
 |kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替えます（Wi-Fi:ALL、キャリア回線:WEIGHT）|
 |kVAMPInitializeStateWEIGHT|配信比率が高いものをひとつ初期化します|
 |kVAMPInitializeStateALL|全アドネットワークを初期化します|
-|kVAMPInitializeStateWIFIONLY|Wi-Fi接続時のみ全アドネットワークの初期化を実行します。added on 2017-07-27 SDK1.2.2|
+|kVAMPInitializeStateWIFIONLY|Wi-Fi接続時のみ全アドネットワークの初期化を実行します。<br>added on 2017-07-27 SDK1.2.2|
 ※デフォルトはAUTO。
 ***
 
@@ -186,7 +186,7 @@ IPから国を判別できなかった、リクエストがタイムアウトし
 ~~~objective-c
 - (void)load;
 ~~~
-広告を取得開始  
+広告の取得を開始します。  
 ※各アドネットワークに在庫の確認、動画ファイルやエンドカード素材のダウンロードなど
 ***
 
@@ -195,9 +195,9 @@ IPから国を判別できなかった、リクエストがタイムアウトし
 - (void)preload;
 ~~~
 新規追加 v3.0〜   
-事前に広告を取得  
+事前に広告を取得します。
 広告を取得するのに時間がかかるため（動画ファイル、プレイアブルのダウンロード）、  
-事前に在庫を確保しておき、ユーザーに待ち時間無く広告を表示するための機能。  
+事前に在庫を確保しておき、ユーザーに待ち時間無く広告を表示するための機能です。  
 ※loadとの違いとして、preloadを実行した結果（vampLoadResult、vampFailedToLoadなど）はリスナーで受け取ることはできません。
 ***
 
@@ -205,7 +205,7 @@ IPから国を判別できなかった、リクエストがタイムアウトし
 ~~~objective-c
 - (BOOL)isReady;
 ~~~
-広告表示する準備が完了しているか確認する。  
+広告表示する準備が完了しているか確認します。  
 showで広告を表示する前に、load済みかどうかを確認するためのメソッドです。
 ***
 
@@ -259,15 +259,15 @@ showで広告を表示する前に、load済みかどうかを確認するため
 ~~~objective-c
 - (void)vamp:(VAMP *)vamp didFailToLoadWithError:(VAMPError *)error withPlacementId:(nullable NSString *)placementId;
 ~~~
-広告取得エラー  
+広告の取得に失敗すると通知されます。
 広告取得時のタイムアウトや、全てのアドネットワークの在庫が無い(フリクエンシーキャップ含む)。   
-EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生します。2018-05-23現在 ※将来変更するかもしれません  
+EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生します。2018-05-23現在 ※将来変更するかもしれません。  
 
 #### didFailToShowWithError
 ~~~objective-c
 - (void)vamp:(VAMP *)vamp didFailToShowWithError:(VAMPError *)error withPlacementId:(NSString *)placementId;
 ~~~
-広告表示エラー
+広告の表示に失敗すると通知されます。
 
 
 #### vampDidFail(deprecated)
@@ -303,6 +303,5 @@ adnwName:(NSString *)adnwName message:(NSString *)message;
 アドネットワークごとの広告取得結果を通知します。  
 ~~この通知をもとにshowしないようご注意ください。~~  
 ~~showする判定は、vampDidReceiveを受け取ったタイミングで判断ください。~~  
-※v3.0以降はonLoadResultのsuccessで表示判定可能
+※v3.0以降はonLoadResultのsuccessで表示判定可能です。
 ***
-

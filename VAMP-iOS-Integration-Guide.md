@@ -10,7 +10,7 @@
 SDKを以下よりダウンロードしてください。  
 https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
-※**アドネットワーク各社のSDK**も合わせてダウンロードしてください。
+※**アドネットワーク各社のSDK**も併せてダウンロードしてください。
 
 ダウンロードしたVAMP.frameworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。 
 
@@ -154,7 +154,7 @@ Build SettiongsのLinking > Other Linker Flagsに"-ObjC"を指定してくださ
 
 Build Settingsの「SwiftCompiler-Code Generation」内の「Objective-C Bridging Header」にHeader.hを設定します。
 
-### 4-1. 広告表示を実装する
+### 4-1. 広告表示の実装
 
 VAMPフレームワークをインポートして、VAMPデリゲートをセットしてください。
 
@@ -211,7 +211,7 @@ iOSリファレンスをご参照ください。
 https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 
 ### Objective-Cでの実装
-### 4-2. 広告表示を実装する
+### 4-2. 広告表示の実装
 
 VAMPフレームワークをインポートして、VAMPデリゲートをセットしてください。
 
@@ -304,7 +304,7 @@ vampDidFailはv3.0.0からdeprecated
 - VAMPErrorCodeAdnetworkError:アドネットワーク側のエラー
 - VAMPErrorCodeNotSupportedOsVersion:非対応OSバージョン
 
-#### 広告閉じる
+#### 広告を閉じる
 
 ```
 - (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName;
@@ -383,7 +383,7 @@ durationは複数のアドネットワークSDKを初期化する際の実行す
 ### 9. 注意事項
 
 - 通信状況や動画広告によってはロードに時間がかかる場合があります。特に各アドネットワークの初回のロードは時間がかかる傾向にありますのでご注意ください。
-- 自社広告・純広告でLINEスタンプ、LINEきせかえ機能を使う場合は、info.plistに以下を追記する必要があります。  
+- 自社広告・純広告でLINEスタンプ、LINE着せかえ機能を使う場合は、info.plistに以下を追記する必要があります。  
 
 ```
 <key>LSApplicationQueriesSchemes</key>
