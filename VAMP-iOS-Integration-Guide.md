@@ -12,7 +12,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 ※**アドネットワーク各社のSDK**も併せてダウンロードしてください。
 
-ダウンロードしたVAMP.frameworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。 
+ダウンロードしたVAMP.frameworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。
 
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
@@ -33,6 +33,9 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 	* UnityAds.framework
 * Vungle
 	* VungleSDK.framework
+* Mintegral
+  * MVSDK.framework
+  * MVSDKReward.framework
 
 ### ~~2-1. RTB配信Player~~
 ~~* ADGPlayer~~
@@ -142,6 +145,22 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 * UIKit.framework
 * WebKit.framework
 
+#### MVSDK.framework
+* CoreGraphics.framework
+* Foundation.framework
+* UIKit.framework
+* libsqlite3.tbd or libsqlite3.dylib
+* libz.tbd or libz.dylib
+* AdSupport.framwork
+* StoreKit.framewrok
+* QuartzCore.framework
+* CoreLocation.framework
+* CoreTelephony.framework
+* MobileCoreServices.framework
+* Accelerate.framework
+* AVFoundation.framework
+* WebKit.framework
+
 #### Build Settingsの修正
 
 Build SettiongsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
@@ -231,7 +250,7 @@ i#import <VAMP/VAMP.h>
 
   - (void)viewDidLoad {
       [super viewDidLoad];
-    
+
       self.adReward = [[VAMP alloc] init];
       [self.adReward setPlacementId:pubId];
       self.adReward.delegate = self;
@@ -332,7 +351,7 @@ vampDidFailはv3.0.0からdeprecated
 #### アドネットワーク毎の広告取得 結果
 
 ```
-- (void)vampLoadResult:(NSString *)placementId success:(BOOL)success 
+- (void)vampLoadResult:(NSString *)placementId success:(BOOL)success
 adnwName:(NSString *)adnwName message:(NSString *)message;
 ```
 
@@ -370,10 +389,10 @@ VAMP.setDebugMode(true)
 
 ```
 // 全てデフォルト値（initializeState:AUTO、duration:10）
-- (void)initializeAdnwSDK:(NSString *)placementId; 
+- (void)initializeAdnwSDK:(NSString *)placementId;
 ```
 ```
-self.adReward.initializeAdnwSDK("{広告枠ID}", initializeState:VAMPInitializeState.AUTO, duration:10) 
+self.adReward.initializeAdnwSDK("{広告枠ID}", initializeState:VAMPInitializeState.AUTO, duration:10)
 ```
 
 4つのモードがあり、ALLは全てのアドネットワークを初期化。WEIGHTは配信比率が高いものを１つ初期化。AUTOはネット接続環境がWi-FiならALL、それ以外ならWEIGTHになります。WIFI_ONLYは接続環境がキャリア回線の時はアドネットワークを初期化せず、WiFi環境時のみアドネットワーク全てを初期化します。

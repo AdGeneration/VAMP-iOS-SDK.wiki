@@ -1,4 +1,4 @@
-Version： v3.0.2
+Version： v3.0.3
 
 対応OS： 8.0以降
 ## API Reference
@@ -45,7 +45,7 @@ Version： v3.0.2
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際はコメントアウトかfalseに設定してください。  
 各アドネットワークのテストモードと連動します。  
-対象: AdMob、AppLovin、FAN、maio、nend、UnityAds  
+対象: AdMob、AppLovin、FAN、maio、nend、UnityAds、Mintegral  
 デフォルトはNO。テストモードの場合はRTB案件は配信されません。
 ***
 
@@ -97,7 +97,7 @@ IPを元に以下の国からのアクセスかを判定します。
 ~~~
 アドネットワークSDKのユーザー属性ターゲティング機能に性別を設定します。  
 kVAMPGenderMale：男性、kVAMPGenderFemale：女性  
-対応アドネットワーク：~~AdMob~~（v7.31.0でdeprecated）、nend
+対応アドネットワーク：~~AdMob~~（v7.31.0でdeprecated）、nend、Mintegral
 ***
 
 #### setBirthday
@@ -115,7 +115,7 @@ NSDate *birthday = [[[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIde
 dateFromComponents:components];
 [VAMP setBirthday:birthday];
 ~~~
-対応アドネットワーク：~~AdMob~~、nend
+対応アドネットワーク：~~AdMob~~、nend、Mintegral
 ***
 
 #### SDKVersion
