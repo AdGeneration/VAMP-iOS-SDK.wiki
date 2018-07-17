@@ -12,6 +12,9 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 ※**アドネットワーク各社のSDK**も併せてダウンロードしてください。
 
+※ MoPubは以下よりダウンロードしてください。  
+https://developers.mopub.com/docs/ios/getting-started/
+
 ダウンロードしたVAMP.frameworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。
 
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。
@@ -159,6 +162,23 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 * MobileCoreServices.framework
 * Accelerate.framework
 * AVFoundation.framework
+* WebKit.framework
+
+#### MoPub
+* AdSupport.framework
+* AVFoundation.framework
+* CoreGraphics.framework
+* CoreLocation.framework
+* CoreMedia.framework
+* CoreTelephony.framework
+* Foundation.framework
+* MediaPlayer.framework
+* MessageUI.framework
+* QuartzCore.framework
+* SafariServices.framework
+* StoreKit.framework
+* SystemConfiguration.framework
+* UIKit.framework
 * WebKit.framework
 
 #### Build Settingsの修正
@@ -322,6 +342,8 @@ vampDidFailはv3.0.0からdeprecated
 - VAMPErrorCodeAdnetworkError:アドネットワーク側のエラー
 - VAMPErrorCodeAdnetworkError:アドネットワーク側のエラー
 - VAMPErrorCodeNotSupportedOsVersion:非対応OSバージョン
+- VAMPErrorCodeInvalidParameter:パラメーターが不正
+- VAMPErrorCodeFrequencyCapped:キャップにかかっている
 
 #### 広告を閉じる
 
@@ -410,3 +432,7 @@ durationは複数のアドネットワークSDKを初期化する際の実行す
     <string>line</string>
 </array>
 ```
+
+### 10. FAQ
+その他不明点や各アドネットワークの最新の対応OSバージョンは下記からご確認ください。
+https://ad-generation.jp/support/help/faqs/rewardedvideoad#q9
