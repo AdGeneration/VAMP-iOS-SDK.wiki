@@ -286,6 +286,8 @@ v3.0でvampFailedToLoadとvampFailedToShowに変更されたので廃止予定�
 - (void)vampDidExpired:(NSString *)placementId;
 ~~~
 load完了から１時間以上経つとRTB案件が無効になるので、再度loadを実行してもらうために通知されます。
+通知を受け取ってからisReadyを実行するとfalseが返却されます。  
+通知を受け取ってからshowを実行すると、didFailToShowWithErrorのVAMPErrorCodeNotLoadedAdが返却されます。
 ***
 
 #### vampLoadStart
