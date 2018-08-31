@@ -311,8 +311,6 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 |名前|内容|
 |---|---|
 |placementId|視聴回数をリセットする広告枠ID|
-|impressions|視聴制限回数（1以上の値で設定可能) |
-|minutes|視聴回数がリセットされるまでの制限時間（1分〜1440分の間で設定可能）|
 ***
 
 #### isFrequencyCapped
@@ -328,7 +326,7 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 
 #### getFrequencyCappedStatus
 ~~~objective-c
-+ ((VAMPFrequencyCappedStatus) *)getFrequencyCappedStatus:(NSString *)placementId;
++ (VAMPFrequencyCappedStatus *)getFrequencyCappedStatus:(NSString *)placementId;
 ~~~
 特定の広告枠IDの現在のフリークエンシーキャップの状態([VAMPFrequencyCappedStatus](#vampfrequencycappedstatus-class))を取得します。
 
@@ -378,7 +376,7 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 事前に広告を取得します。
 広告を取得するのに時間がかかるため（動画ファイル、プレイアブルのダウンロード）、  
 事前に在庫を確保しておき、ユーザーに待ち時間無く広告を表示するための機能です。  
-※[load](#load)との違いとして、preloadを実行した結果（[vampLoadResult](#vamploadresult)、[vampFailedToLoad](#vampfailedtoload)など）はリスナーで受け取ることはできません。
+※[load](#load)との違いとして、preloadを実行した結果（[vampLoadResult](#vamploadresult)、[didFailToLoadWithError](#didfailtoloadwitherror)など）はリスナーで受け取ることはできません。
 ***
 
 #### isReady
@@ -509,7 +507,7 @@ EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生しま
 |名前|内容|
 |---|---|
 |error|[VAMPError](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Errors)|
-|placementId|アドネットワーク名|
+|placementId|広告枠ID|
 ***
 #### didFailToShowWithError
 ~~~objective-c
