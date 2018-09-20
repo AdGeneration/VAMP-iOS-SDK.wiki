@@ -1,6 +1,6 @@
-Version： v3.0.4
+Version： v3.0.5
 
-対応OS： 8.0以降
+対応OS： 9.0以降
 ## API Reference
 - [VAMP Class](#vamp-class)
     - Methods  
@@ -71,14 +71,14 @@ Version： v3.0.4
 ### Methods
 
 #### setTestMode
-~~~objective-c
+~~~objc
 + (void)setTestMode:(BOOL)enableTest;
 ~~~
 収益が発生しないテスト広告が配信されるようになります。  
-ストアに申請する際は**コメントアウト**か**NO**に設定してください。  
-各アドネットワークのテストモードと連動します。  
+ストアに申請する際は**コメントアウト**か**NO**に設定してください（デフォルトはNO）。    
+以下のアドネットワークのテストモードと連動します。  
 対象: AdMob、AppLovin、FAN、maio、nend、UnityAds、Mintegral、MoPub  
-デフォルトはNO。テストモードの場合はRTB案件は配信されません。
+テストモードの場合はRTB案件は配信されません。
 
 
 ##### パラメーター
@@ -88,23 +88,22 @@ Version： v3.0.4
 ***
 
 #### isTestMode
-~~~objective-c
+~~~objc
 + (BOOL)isTestMode;
 ~~~
 テストモードに設定されているか確認できます。
 
 ##### 戻り値
-テストモードが有効になっていれば**YES**、そうでなければ**NO**
+テストモードが有効の場合は**YES**、無効の場合は**NO**
 ***
 
 #### setDebugMode
-~~~objective-c
+~~~objc
 + (void)setDebugMode:(BOOL)enableDebug;
 ~~~
-ログを詳細に出力するデバッグモードを設定します。  
-各アドネットワークのデバッグモードと連動します。  
+ログを詳細に出力するデバッグモードを設定します（デフォルトはNO）。  
+以下のアドネットワークのデバッグモードと連動します。  
 対象:RTB、AppLovin、FAN、nend、UnityAds、Vungle、Tapjoy、MoPub  
-デフォルトはNO。
 
 ##### パラメーター
 |名前|内容|
@@ -113,22 +112,22 @@ Version： v3.0.4
 ***
 
 #### isDebugMode
-~~~objective-c
+~~~objc
 + (BOOL)isDebugMode;
 ~~~
-ログを詳細に出力するデバッグモードが設定状況を返却します。
+デバッグモードの設定状況を返却します。
 
 ##### 戻り値
-デバッグモードが有効なら**YES**、無効なら**NO**
+デバッグモードが有効な場合は**YES**、無効の場合は**NO**
 ***
 
 #### isEUAccess
-~~~objective-c
+~~~objc
 + (void)isEUAccess:(void (^)(BOOL access))completionHandler;
 ~~~
 EU圏アクセス判定をします（YESならEU圏からのアクセス）。  
-IPを元に以下の国からのアクセスかを判定します。  
-ベルギーBE, ブルガリアBG, チェコCZ, デンマークDK,ドイツDE, エストニアEE, アイルランドIE, ギリシャGR, スペインES, フランスFR, クロアチアHR, イタリアIT, キプロスCY, ラトビアLV, リトアニアLT, ルクセンブルクLU, ハンガリーHU, マルタMT, オランダNL, オーストリアAT, ポーランドPL, ポルトガルPT, ルーマニアRO, スロベニアSI, スロバキアSK, フィンランドFI, スウェーデンSE, イギリスGB、アイスランドIS、リヒテンシュタインLI、ノルウエーNO、ギアナGF、ポリネシアPF、フランス領南方・南極地域TF、サン・マルタン（フランス領）MF、シント・マールテン（オランダ領）SX、イギリス領ヴァージン諸島VG、イギリス領インド洋地域IO  
+IPを元に以下の国からのアクセスかを判定します。    
+ベルギーBE, ブルガリアBG, チェコCZ, デンマークDK,ドイツDE, エストニアEE, アイルランドIE, ギリシャGR, スペインES, フランスFR, クロアチアHR, イタリアIT, キプロスCY, ラトビアLV, リトアニアLT, ルクセンブルクLU, ハンガリーHU, マルタMT, オランダNL, オーストリアAT, ポーランドPL, ポルトガルPT, ルーマニアRO, スロベニアSI, スロバキアSK, フィンランドFI, スウェーデンSE, イギリスGB、アイスランドIS、リヒテンシュタインLI、ノルウエーNO、ギアナGF、ポリネシアPF、フランス領南方・南極地域TF、サン・マルタン（フランス領）MF、シント・マールテン（オランダ領）SX、イギリス領ヴァージン諸島VG、イギリス領インド洋地域IO     
 ※IPから国が判別できなかった場合もYESに判定されます。
 
 ##### パラメーター
@@ -138,7 +137,7 @@ IPを元に以下の国からのアクセスかを判定します。
 ***
 
 #### setMediationTimeout
-~~~objective-c
+~~~objc
 + (void)setMediationTimeout:(float)timeout;
 ~~~
 アドネットワーク側の広告取得を待つタイムアウト時間を設定します。
@@ -150,10 +149,10 @@ IPを元に以下の国からのアクセスかを判定します。
 ***
 
 #### setGender
-~~~objective-c
+~~~objc
 + (void)setGender:(VAMPGender)gender;
 ~~~
-アドネットワークSDKのユーザー属性ターゲティング機能に性別を設定します。  
+アドネットワークSDKのユーザ属性ターゲティング機能に性別を設定します。  
 対応アドネットワーク：~~AdMob~~（v7.31.0でdeprecated）、nend、Mintegral
 
 ##### パラメーター
@@ -164,12 +163,12 @@ IPを元に以下の国からのアクセスかを判定します。
 ***
 
 #### setBirthday
-~~~objective-c
+~~~objc
 + (void)setBirthday:(NSDate *)birthday;
 ~~~
-アドネットワークSDKのユーザー属性ターゲティング機能に設定する誕生日。  
-年、月、日で指定。  
-~~~objective-c
+アドネットワークSDKのユーザ属性ターゲティング機能に設定する誕生日です。  
+年、月、日を指定します。  
+~~~objc
 NSDateComponents *components = [NSDateComponents new];
 components.year = 1980;
 components.month = 2;
@@ -187,7 +186,7 @@ dateFromComponents:components];
 ***
 
 #### setUserConsent
-~~~objective-c
+~~~objc
 + (void)setUserConsent:(VAMPConsentStatus)consentStatus;
 ~~~
 ユーザの同意ステータスを設定します。  
@@ -200,7 +199,7 @@ dateFromComponents:components];
 ***
 
 #### SDKVersion
-~~~objective-c
+~~~objc
 + (NSString *)SDKVersion;
 ~~~
 VAMPのSDKバージョンを返却します。例）v1.2.1
@@ -210,7 +209,7 @@ VAMPのSDKバージョン
 ***
 
 #### setPlacementId
-~~~objective-c
+~~~objc
 - (void)setPlacementId:(NSString *)placementId;
 ~~~
 アドジェネ広告枠IDをセットします。
@@ -222,21 +221,21 @@ VAMPのSDKバージョン
 ***
 
 #### SupportedOSVersion
-~~~objective-c
+~~~objc
 + (float)SupportedOSVersion;
 ~~~
 対応OSバージョンを返却。返却されたOSバージョン以上で動作します。  
-例）8.0
+例）9.0
 
 ##### 戻り値
 対応OSバージョン
 ***
 
 #### isSupportedOSVersion
-~~~objective-c
+~~~objc
 + (BOOL)isSupportedOSVersion;
 ~~~
-サポートされる対象OSが確認できます。
+サポート対象OSかどうか、確認できます。
 ※ added on v1.2.4
 
 ##### 戻り値
@@ -244,18 +243,17 @@ VAMPのSDKバージョン
 ***
 
 #### initializeAdnwSDK
-~~~objective-c
+~~~objc
 - (void)initializeAdnwSDK:(NSString *)placementId;
 ~~~
-~~~objective-c
+~~~objc
 - (void)initializeAdnwSDK:(NSString *)placementId
 initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duration;
 ~~~
-アプリ起動時にアドネットワークのSDKを初期化します。
+アプリ起動時に対象アドネットワークのSDKを初期化します。
 
 対象:AppLovin、maio、nend、UnityAds、Vungle、Tapjoy、MoPub  
-1アプリに複数枠ある場合、広告枠の数ぶんinitializeAdnwSDKを実行する必要はありません。  
-1アプリにつき1回だけ実行してください。
+1アプリに複数の広告枠を利用中の場合でも、1回のみ実行してください。
 
 ##### パラメーター
 |名前|内容|
@@ -266,7 +264,7 @@ initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duratio
 ***
 
 #### getCountryCode
-~~~objective-c
+~~~objc
 + (void)getCountryCode:(void (^)(NSString *countryCode))completionHandler;
 ~~~
 2文字の国コード(JP、USなど)を取得します。  
@@ -282,12 +280,14 @@ IPから国を判別できなかった、リクエストがタイムアウトし
 ***
 
 #### setFrequencyCap
-~~~objective-c
+~~~objc
 + (void)setFrequencyCap:(NSString *)placementId; impressions:(NSUInteger)impressions minutes:(NSUInteger)minutes
 ~~~
 特定の広告枠IDに対してフリークエンシーキャップの設定をします。  
-impressionsは視聴制限回数です。その回数視聴を行うとshowを呼んだ時に[didFailToShowWithError](#didfailtoshowwitherror)でVAMPErrorCodeFrequencyCappedエラーが通知されます。  
-minutesは制限時間です。キャップ解除後最初の視聴からこの時間経過すると視聴回数がリセットされ、キャップにかかっていた場合はキャップが解除されます。  
+
+impressionsは視聴制限回数です。その回数視聴を行うと、showを呼んだ際に[didFailToShowWithError](#didfailtoshowwitherror)でVAMPErrorCodeFrequencyCappedエラーが通知されます。  
+
+minutesは制限時間です。キャップ解除後、最初の視聴からこの時間経過すると視聴回数がリセットされ、キャップにかかっていた場合はキャップが解除されます。  
 一度設定済みの場合には設定を上書きしません。  
 ここで設定した値はアプリ再起動後も保持され続けるため、値を書き換えたい場合は[clearFrequencyCap](#clearfrequencycap)を呼んでから[setFrequencyCap](#setfrequencycap)を呼んでください。
 
@@ -300,12 +300,12 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### clearFrequencyCap
-~~~objective-c
+~~~objc
 + (void)clearFrequencyCap:(NSString *)placementId;
 ~~~
 特定の広告枠IDの現在の視聴回数をリセットします。  
 [setFrequencyCap](#setfrequencycap)でフリークエンシーキャップの設定をしており、キャップにかかった場合はこのメソッドを呼ぶことでキャップを解除できます。  
-値を書き換えたい場合はこのメソッドを呼んでから[setFrequencyCap](#setfrequencycap)を呼んでください。
+値を書き換えたい場合は、このメソッドを呼んでから[setFrequencyCap](#setfrequencycap)を呼んでください。
 
 ##### パラメーター
 |名前|内容|
@@ -314,10 +314,15 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### isFrequencyCapped
-~~~objective-c
+~~~objc
 + (BOOL)isFrequencyCapped:(NSString *)placementId;
 ~~~
-特定の広告枠IDにおいて現在キャップにかかっている状態かどうか確認することができます。  
+特定の広告枠IDにおいて、現在キャップにかかっている状態かどうか確認することができます。  
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|キャップにかかっている状態かどうか確認する広告枠ID|
 
 ##### 戻り値
 キャップにかかっていれば**YES**、かかっていなければ**NO**
@@ -325,7 +330,7 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### getFrequencyCappedStatus
-~~~objective-c
+~~~objc
 + (VAMPFrequencyCappedStatus *)getFrequencyCappedStatus:(NSString *)placementId;
 ~~~
 特定の広告枠IDの現在のフリークエンシーキャップの状態([VAMPFrequencyCappedStatus](#vampfrequencycappedstatus-class))を取得します。
@@ -340,7 +345,7 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### resetFrequencyCap
-~~~objective-c
+~~~objc
 + (void)resetFrequencyCap:(NSString *)placementId;
 ~~~
 特定の広告枠IDのフリークエンシーキャップ機能を無効にします。  
@@ -354,14 +359,14 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### resetFrequencyCapAll
-~~~objective-c
+~~~objc
 + (void)resetFrequencyCapAll;
 ~~~
 全ての広告枠IDのフリークエンシーキャップ機能を無効にします。
 ***
 
 #### load
-~~~objective-c
+~~~objc
 - (void)load;
 ~~~
 広告の取得を開始します。  
@@ -369,21 +374,21 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### preload
-~~~objective-c
+~~~objc
 - (void)preload;
 ~~~
 新規追加 v3.0〜   
-事前に広告を取得します。
+事前に広告を取得します。  
 広告を取得するのに時間がかかるため（動画ファイル、プレイアブルのダウンロード）、  
-事前に在庫を確保しておき、ユーザーに待ち時間無く広告を表示するための機能です。  
-※[load](#load)との違いとして、preloadを実行した結果（[vampLoadResult](#vamploadresult)、[didFailToLoadWithError](#didfailtoloadwitherror)など）はリスナーで受け取ることはできません。
+事前に在庫を確保しておき、ユーザを待たせることなく広告を表示するための機能です。  
+※[load](#load)との違いとして、preloadを実行した結果（[vampLoadResult](#vamploadresult)、[didFailToLoadWithError](#didFailToLoadWithError)など）はリスナーで受け取ることはできません。
 ***
 
 #### isReady
-~~~objective-c
+~~~objc
 - (BOOL)isReady;
 ~~~
-広告表示する準備が完了しているか確認します。  
+広告を表示する準備が完了しているか確認します。  
 [show](#show)で広告を表示する前に、load済みかどうかを確認するためのメソッドです。
 
 ##### 戻り値
@@ -391,18 +396,18 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### show
-~~~objective-c
+~~~objc
 - (BOOL)show;
 ~~~
 広告を表示します。※動画が再生されます。  
-※showを実行すると、[vampDidClose](#vampdidclose)を受け取るまでは[load](#load)を実行しないでください。
+※show実行時には、[vampDidClose](#vampdidclose)を受け取るまでは[load](#load)を実行しないでください。
 
 ##### 戻り値
 広告の表示開始に成功すれば**YES**、失敗すれば**NO**
 ***
 
 #### clearLoaded(deprecated)
-~~~objective-c
+~~~objc
 - (void)clearLoaded;
 ~~~
 準備済みの広告を破棄します。  
@@ -452,7 +457,7 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ## VAMPDelegate Protocol
 ### Callback Methods
 #### vampDidReceive
-~~~objective-c
+~~~objc
 - (void)vampDidReceive:(NSString *)placementId adnwName:(NSString *)adnwName;
 ~~~
 広告表示が可能になると通知されます（優先順位よりスピード優位）。
@@ -465,14 +470,14 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### vampDidComplete
-~~~objective-c
+~~~objc
 - (void)vampDidComplete:(NSString *)placementId adnwName:(NSString *)adnwName;
 ~~~
-インセンティブ付与OK。  
+インセンティブ付与が可能になると通知されます。  
 ※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。  
 アドネットワークによって発生タイミングが異なります。  
 通常は動画再生が完了したタイミングで発生しますが、  
-エンドカードを閉じた時に発生するのはUnityAds、Vungleです。
+UnityAds、Vungleのみエンドカードを閉じたタイミングで発生します。  
 
 ##### パラメーター
 |名前|内容|
@@ -482,7 +487,7 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### vampDidClose
-~~~objective-c
+~~~objc
 - (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName
 ~~~
 広告（動画プレーヤー、エンドカード）が閉じられたタイミングで通知されます。  
@@ -496,12 +501,12 @@ minutesは制限時間です。キャップ解除後最初の視聴からこの�
 ***
 
 #### didFailToLoadWithError
-~~~objective-c
+~~~objc
 - (void)vamp:(VAMP *)vamp didFailToLoadWithError:(VAMPError *)error withPlacementId:(nullable NSString *)placementId;
 ~~~
-広告の取得に失敗すると通知されます。
-広告取得時のタイムアウトや、全てのアドネットワークの在庫が無い(フリクエンシーキャップ含む)。   
-EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生します。2018-05-23現在 ※将来変更するかもしれません。  
+広告の取得に失敗すると通知されます。  
+広告取得時のタイムアウトや、全てのアドネットワークの在庫がない(フリクエンシーキャップ含む)場合など。  
+EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生します。2018-05-23現在 ※本仕様は変更する可能性があります。  
 
 ##### パラメーター
 |名前|内容|
@@ -510,7 +515,7 @@ EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生しま
 |placementId|広告枠ID|
 ***
 #### didFailToShowWithError
-~~~objective-c
+~~~objc
 - (void)vamp:(VAMP *)vamp didFailToShowWithError:(VAMPError *)error withPlacementId:(NSString *)placementId;
 ~~~
 広告の表示に失敗すると通知されます。
@@ -523,11 +528,11 @@ EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生しま
 
 ***
 #### vampDidFail(deprecated)
-~~~objective-c
+~~~objc
 - (void)vampDidFail:(NSString *)placementId error:(VAMPError *)error;
 ~~~
 広告が表示できないときに通知されます。  
-全てのアドネットワークの在庫が無い、フリクエンシーキャップにかかるなど  
+全てのアドネットワークの在庫がない、フリクエンシーキャップにかかるなど 
 v3.0で[didFailToLoadWithError](#didfailtoloadwitherror)と[didFailToShowWithError](#didfailtoshowwitherror)に変更されたので廃止予定。
 
 ##### パラメーター
@@ -538,10 +543,10 @@ v3.0で[didFailToLoadWithError](#didfailtoloadwitherror)と[didFailToShowWithErr
 ***
 
 #### vampDidExpired
-~~~objective-c
+~~~objc
 - (void)vampDidExpired:(NSString *)placementId;
 ~~~
-[load](#load)完了から１時間以上経つとRTB案件が無効になるので、再度[load](#load)を実行してもらうために通知されます。  
+[load](#load)完了から１時間以上経過するとRTB案件が無効になる関係から、再度[load](#load)を実行してもらうために通知されます。  
 通知を受け取ってからisReadyを実行するとfalseが返却されます。  
 通知を受け取ってからshowを実行すると、didFailToShowWithErrorのVAMPErrorCodeNotLoadedAdが返却されます。
 ***
@@ -553,7 +558,7 @@ v3.0で[didFailToLoadWithError](#didfailtoloadwitherror)と[didFailToShowWithErr
 ***
 
 #### vampLoadStart
-~~~objective-c
+~~~objc
 - (void)vampLoadStart:(NSString *)placementId adnwName:(NSString *)adnwName;
 ~~~
 アドネットワークごとの広告取得が開始されたときに通知されます。
@@ -566,7 +571,7 @@ v3.0で[didFailToLoadWithError](#didfailtoloadwitherror)と[didFailToShowWithErr
 ***
 
 #### vampLoadResult
-~~~objective-c
+~~~objc
 - (void)vampLoadResult:(NSString *)placementId success:(BOOL)success
 adnwName:(NSString *)adnwName message:(NSString *)message;
 ~~~
@@ -585,7 +590,7 @@ adnwName:(NSString *)adnwName message:(NSString *)message;
 ***
 
 #### vampDidChangeState
-~~~objective-c
+~~~objc
 - (void)vampDidChangeState:(VAMPState)oldState intoState:(VAMPState)newState
            withPlacementId:(nullable NSString *)placementId;
 ~~~
@@ -604,7 +609,7 @@ VAMPの内部状態が遷移したときに通知されます。
 ### Methods
 
 #### VAMPConfiguration.defaultConfiguration
-~~~objective-c
+~~~objc
 + (instancetype)defaultConfiguration
 ~~~
 [VAMPConfiguration](#vampconfiguration-class)インスタンスを取得します。
@@ -616,7 +621,7 @@ VAMPの内部状態が遷移したときに通知されます。
 ### Properties
 
 #### playerCancelable
-~~~objective-c
+~~~objc
 @property (nonatomic, getter = isPlayerCancelable) BOOL playerCancelable
 ~~~
 動画再生中にキャンセルを可能にするかどうかを設定します。  
@@ -624,34 +629,34 @@ VAMPの内部状態が遷移したときに通知されます。
 ***
 
 #### playerAlertTitleText
-~~~objective-c
+~~~objc
 @property (nonatomic, copy) NSString *playerAlertTitleText
 ~~~
-キャンセル機能が有効の時に表示するアラートダイアログのタイトルを設定します。  
+キャンセル機能が有効の場合に表示するアラートダイアログのタイトルを設定します。  
 ※この機能は一部のアドネットワークのみ有効
 ***
 
 #### playerAlertBodyText
-~~~objective-c
+~~~objc
 @property (nonatomic, copy) NSString *playerAlertBodyText
 ~~~
-キャンセル機能が有効の時に表示するアラートダイアログの本文を設定します。  
+キャンセル機能が有効の場合に表示するアラートダイアログの本文を設定します。  
 ※この機能は一部のアドネットワークのみ有効
 ***
 
 #### playerAlertCloseButtonText
-~~~objective-c
+~~~objc
 @property (nonatomic, copy) NSString *playerAlertCloseButtonText
 ~~~
-キャンセル機能が有効の時にアラートダイアログの終了ボタンのテキストを設定します。  
+キャンセル機能が有効の場合にアラートダイアログの終了ボタンのテキストを設定します。  
 ※この機能は一部のアドネットワークのみ有効
 ***
 
 #### playerAlertContinueButtonText
-~~~objective-c
+~~~objc
 @property (nonatomic, copy) NSString *playerAlertContinueButtonText
 ~~~
-キャンセル機能が有効の時にアラートダイアログの継続視聴ボタンのテキストを設定します。  
+キャンセル機能が有効の場合にアラートダイアログの継続視聴ボタンのテキストを設定します。  
 ※この機能は一部のアドネットワークのみ有効
 ***
 
@@ -660,36 +665,36 @@ VAMPの内部状態が遷移したときに通知されます。
 ### Properties
 
 #### capped
-~~~objective-c
+~~~objc
 @property (nonatomic, readonly, getter = isCapped) BOOL capped
 ~~~
 キャップにかかっているかどうかを取得します。
 ***
 
 #### impressionLimit
-~~~objective-c
+~~~objc
 @property (nonatomic, readonly) NSUInteger impressionLimit
 ~~~
 フリークエンシーキャップ機能が有効である場合、現在設定されている視聴制限回数を取得します。
 ***
 
 #### timeLimit
-~~~objective-c
+~~~objc
 @property (nonatomic, readonly) NSUInteger timeLimit
 ~~~
-現在設定されているフリークエンシーキャップ機能の視聴回数がリセットされるまでの時間を返します。
+現在設定されているフリークエンシーキャップ機能の視聴回数がリセットされるまでの時間を返却します。
 ***
 
 #### impressions
-~~~objective-c
+~~~objc
 @property (nonatomic, readonly) NSUInteger impressions
 ~~~
-フリークエンシーキャップ機能が有効である場合、現在の視聴回数を返します。
+フリークエンシーキャップ機能が有効である場合、現在の視聴回数を返却します。
 ***
 
 #### remainingTime
-~~~objective-c
+~~~objc
 @property (nonatomic, readonly) NSUInteger remainingTime
 ~~~
-フリークエンシーキャップ機能が有効である場合、次に視聴回数がリセットされるまでの残り時間を返します。
+フリークエンシーキャップ機能が有効である場合、次に視聴回数がリセットされるまでの残り時間を返却します。
 ***
