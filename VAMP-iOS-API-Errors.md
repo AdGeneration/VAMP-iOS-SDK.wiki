@@ -11,4 +11,6 @@
 |VAMPErrorCodeNotSupportedOsVersion|非対応OSバージョン|対応していないOSのバージョンなので、ダイアログでユーザーに広告機能が使えない旨の通知をしてください。|
 |VAMPErrorCodeNotLoadedAd|広告のロードが完了していないときに表示しようとした|広告のロードが完了した後気にshowメソッドを実行してください。|
 |VAMPErrorCodeAdnetworkError|アドネットワークにてエラーが発生した|アドネットワーク側でエラーが発生しました。|
+|VAMPErrorCodeInvalidParameter|パラメータが不正|不正なパラメータが設定されています。|
+|VAMPErrorCodeFrequencyCapped|フリークエンシーキャップ|キャップにかかりました。setFrequencyCapで設定した時間待つことでキャップが解除されます。|
 ***
