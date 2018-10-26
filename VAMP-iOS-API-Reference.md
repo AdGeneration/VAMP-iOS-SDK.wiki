@@ -270,6 +270,7 @@ initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duratio
 2文字の国コード(JP、USなど)を取得します。  
 IPから国を判別できなかった、リクエストがタイムアウトしたなど、  
 正常に値が返せない場合は"99"が返却されます。  
+一度取得した国コードは端末内で12時間キャッシュします。  
 [UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)
 ※ added on v1.2.4
 
