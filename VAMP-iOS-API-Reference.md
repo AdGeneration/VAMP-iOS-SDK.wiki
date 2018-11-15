@@ -1,4 +1,4 @@
-Version： v3.0.5
+Version： v3.0.6
 
 対応OS： 9.0以降
 ## API Reference
@@ -17,7 +17,7 @@ Version： v3.0.5
         [- setPlacementId](#setplacementid)  
         [+ SupportedOSVersion](#supportedosversion)  
         [+ isSupprtedOSVersion](#issupportedosversion)  
-        [- initializeAdnwSDK](#initializeadnwsdk)  
+        [- initializeAdnwSDK (deprecated)](#initializeadnwsdkdeprecated)  
         [+ getCountryCode](#getcountrycode)  
         [+ setFrequencyCap](#setfrequencycap)  
         [+ clearFrequencyCap](#clearfrequencycap)  
@@ -242,7 +242,7 @@ VAMPのSDKバージョン
 サポート対象OSなら**YES**、対象外なら**NO**
 ***
 
-#### initializeAdnwSDK
+#### initializeAdnwSDK(deprecated)
 ~~~objc
 - (void)initializeAdnwSDK:(NSString *)placementId;
 ~~~
@@ -253,7 +253,8 @@ initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duratio
 アプリ起動時に対象アドネットワークのSDKを初期化します。
 
 対象:AppLovin、maio、nend、UnityAds、Vungle、Tapjoy、MoPub  
-1アプリに複数の広告枠を利用中の場合でも、1回のみ実行してください。
+1アプリに複数の広告枠を利用中の場合でも、1回のみ実行してください。  
+※ v3.0.6から非推奨です。事前に広告を読み込みたい場合は[preload](#preload)を実行してください。
 
 ##### パラメーター
 |名前|内容|

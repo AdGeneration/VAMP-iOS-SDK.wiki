@@ -1,6 +1,12 @@
 * [最新ReleaseNote](https://github.com/AdGeneration/VAMP-iOS-SDK/releases)
 * 対象OSバージョン：iOS 9.0以降
-* 対象Xcodeバージョン：Xcode 9以降
+* 対象Xcodeバージョン：Xcode 9.2以降
+
+#### 動作確認環境
+
+|             |ver.          |
+|:-----------:|:------------:|
+|Xcode        |10.1 beta 2   |
 
 ## SDKインストール手順
 
@@ -12,8 +18,8 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 ※**アドネットワーク各社のSDK**も併せてダウンロードしてください。
 
-※MoPub SDKを使用する場合は[こちら](#10-mopub-sdkのインストール手順)をご覧ください。  
-ダウンロードしたVAMP.frameworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。
+※MoPub SDKを使用する場合は[こちら](#9-mopub-sdkのインストール手順)をご覧ください。  
+ダウンロードしたVAMP.embeddedframeworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。
 
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。
 
