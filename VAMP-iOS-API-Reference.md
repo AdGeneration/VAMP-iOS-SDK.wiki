@@ -1,4 +1,4 @@
-Version： v3.0.6
+Version： v3.1.0
 
 対応OS： 9.0以降
 ## API Reference
@@ -13,6 +13,8 @@ Version： v3.0.6
         [+ setGender](#setgender)  
         [+ setBirthday](#setbirthday)  
         [+ setUserConsent](#setuserconsent)  
+        [+ setCoppaChildDirected](#setcoppachilddirected)  
+        [+ isCoppaChildDirected](#iscoppachilddirected)  
         [+ SDKVersion](#sdkversion)  
         [- setPlacementId](#setplacementid)  
         [+ SupportedOSVersion](#supportedosversion)  
@@ -196,6 +198,33 @@ dateFromComponents:components];
 |名前|内容|
 |---|---|
 |consentStatus|同意ステータス([VAMPConsentStatus](#vampconsentstatus))|
+***
+
+#### setCoppaChildDirected
+~~~objc
++ (void)setCoppaChildDirected:(BOOL)childDirected;
+~~~
+特定の年齢未満のユーザからのアクセスかどうかを設定します。  
+**YES**に設定した場合はIDFAを送りません。  
+COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
+これらの対象の国のユーザが特定の年齢未満の場合にはYESを設定してください。  
+以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
+(AdMob、FAN、AppLovin、Tapjoy)
+
+#### パラメーター
+|名前|内容|
+|---|---|
+|childDirected|ユーザの年齢が特定の年齢未満かどうか|
+***
+
+#### isCoppaChildDirected
+~~~objc
++ (BOOL)isCoppaChildDirected;
+~~~
+[setCoppaChildDirected](#setcoppachilddirected)で設定した値を取得します。
+
+#### 戻り値
+[setCoppaChildDirected](#setcoppachilddirected)で設定した値。
 ***
 
 #### SDKVersion

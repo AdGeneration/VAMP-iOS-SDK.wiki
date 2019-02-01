@@ -18,10 +18,9 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 ※**アドネットワーク各社のSDK**も併せてダウンロードしてください。
 
-※MoPub SDKを使用する場合は[こちら](#9-mopub-sdkのインストール手順)をご覧ください。  
-ダウンロードしたVAMP.embeddedframeworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。
-
-"Copy items if needed"にチェックがついていることを確認して、Finishを押します。
+ダウンロードしたVAMP.embeddedframeworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。  
+"Copy items if needed"にチェックがついていることを確認して、Finishを押します。  
+※ MoPubを使用される場合はMoPubSDKFramework.frameworkをGeneralタブのEmbedded Binariesに追加してください。
 
 ### 2. 接続先アドネットワークSDKのインストール
 * AppLovin
@@ -43,6 +42,8 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 * Mintegral
     * MTGSDK.framework
     * MTGSDKReward.framework
+* MoPub
+    * MoPubSDKFramework.framework (※Simulator向けArchitectureは含んでいません。)
 
 ### ~~2-1. RTB配信Player~~
 ~~* ADGPlayer~~
@@ -449,28 +450,6 @@ VAMP.setDebugMode(true)
 </array>
 ```
 
-### 9. MoPub SDKのインストール手順
-MoPub SDKを利用する場合は、以下のいずれかの方法でインストールを行ってください。  
-インストール後に[必要なframework](#mopubframework)を追加してください。
-#### 1.MoPub SDKのインストール
-※ MoPubは以下の**Download the MoPub iOS SDK**の**MoPub Base SDK.zip**もしくは**MoPub Base SDK Excluding Native.zip**をダウンロードしてください。  
-https://developers.mopub.com/docs/ios/getting-started/  
-
-MoPubの全ての機能を利用する場合は**MoPub Base SDK.zip**、ネイティブ広告を利用しない場合は**MoPub Base SDK Excluding Native.zip**をご利用ください。  
-MoPubSDKフォルダをXcodeのプロジェクトナビゲータにドラッグ&ドロップします（ "Copy items into destination group’s folder"のチェックをオンにしてください）。
-
-#### 2.Gitを使う
-以下のコマンドでMoPub SDKをクローンしてください。
-~~~
-git clone git://github.com/mopub/mopub-ios-sdk.git
-~~~
-
-#### 3.CocoaPodsを使う
-CocoaPodsを使用してプロジェクトにMoPub SDKをダウンロードして組み込むには、プロジェクトのpodfileに次の行を追加します。
-~~~
-pod 'mopub-ios-sdk'
-~~~
-pod installまたはpod updateを実行するとMoPub SDKを使用できるようになります。
-### 10. FAQ
+### 9. FAQ
 その他不明点や、各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
 https://ad-generation.jp/support/help/faqs/rewardedvideoad
