@@ -656,7 +656,7 @@ VAMPの内部状態が遷移したときに通知されます。
 @property (nonatomic, getter = isPlayerCancelable) BOOL playerCancelable
 ~~~
 動画再生中にキャンセルを可能にするかどうかを設定します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 ***
 
 #### playerAlertTitleText
@@ -664,7 +664,7 @@ VAMPの内部状態が遷移したときに通知されます。
 @property (nonatomic, copy) NSString *playerAlertTitleText
 ~~~
 キャンセル機能が有効の場合に表示するアラートダイアログのタイトルを設定します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 ***
 
 #### playerAlertBodyText
@@ -672,7 +672,7 @@ VAMPの内部状態が遷移したときに通知されます。
 @property (nonatomic, copy) NSString *playerAlertBodyText
 ~~~
 キャンセル機能が有効の場合に表示するアラートダイアログの本文を設定します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 ***
 
 #### playerAlertCloseButtonText
@@ -680,7 +680,7 @@ VAMPの内部状態が遷移したときに通知されます。
 @property (nonatomic, copy) NSString *playerAlertCloseButtonText
 ~~~
 キャンセル機能が有効の場合にアラートダイアログの終了ボタンのテキストを設定します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 ***
 
 #### playerAlertContinueButtonText
@@ -688,7 +688,7 @@ VAMPの内部状態が遷移したときに通知されます。
 @property (nonatomic, copy) NSString *playerAlertContinueButtonText
 ~~~
 キャンセル機能が有効の場合にアラートダイアログの継続視聴ボタンのテキストを設定します。  
-※この機能は一部のアドネットワークのみ有効
+※この機能はVungle、RTB/APCのみ有効
 ***
 
 ## VAMPFrequencyCappedStatus Class
