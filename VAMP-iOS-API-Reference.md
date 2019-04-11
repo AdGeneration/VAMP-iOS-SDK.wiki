@@ -1,4 +1,4 @@
-Version： v3.1.0
+Version： v3.1.3
 
 対応OS： 9.0以降
 ## API Reference
@@ -13,13 +13,15 @@ Version： v3.1.0
         [+ setGender](#setgender)  
         [+ setBirthday](#setbirthday)  
         [+ setUserConsent](#setuserconsent)  
-        [+ setCoppaChildDirected](#setcoppachilddirected)  
-        [+ isCoppaChildDirected](#iscoppachilddirected)  
+        [+ setCoppaChildDirected (deprecated)](#setcoppachilddirecteddeprecated)  
+        [+ isCoppaChildDirected (deprecated)](#iscoppachilddirecteddeprecated)  
+        [+ setChildDirected](#setchilddirected)  
+        [+ isChildDirected](#ischilddirected)  
+        [+ setUnderAgeOfConsent](#setunderageofconsent)  
         [+ SDKVersion](#sdkversion)  
         [- setPlacementId](#setplacementid)  
         [+ SupportedOSVersion](#supportedosversion)  
         [+ isSupprtedOSVersion](#issupportedosversion)  
-        [- initializeAdnwSDK (deprecated)](#initializeadnwsdkdeprecated)  
         [+ getCountryCode](#getcountrycode)  
         [+ setFrequencyCap](#setfrequencycap)  
         [+ clearFrequencyCap](#clearfrequencycap)  
@@ -31,19 +33,17 @@ Version： v3.1.0
         [- preload](#preload)  
         [- isReady](#isready)  
         [- show](#show)  
-        [- clearLoaded (deprecated)](#clearloadeddeprecated)
 - Enumerations
     - [VAMPError](#vamperror)
     - [VAMPGender](#vampgender)
-    - [VAMPInitializeState](#vampinitializestate)
     - [VAMPState](#vampstate)
     - [VAMPConsentStatus](#vampconsentstatus)
+    - [VAMPUnderAgeOfConsent](#vampunderageofconsent)
 - [VAMPDelegate Protocol](#vampdelegate-protocol)
     - Callback Methods  
         [- vampDidReceive](#vampdidreceive)  
         [- vampDidComplete](#vampdidcomplete)  
         [- vampDidClose](#vampdidclose)  
-        [- vampDidFail (deprecated)](#vampdidfaildeprecated)  
         [- didFailToLoadWithError](#didfailtoloadwitherror)  
         [- didFailToShowWithError](#didfailtoshowwitherror)  
         [- vampDidExpired](#vampdidexpired)  
@@ -200,9 +200,38 @@ dateFromComponents:components];
 |consentStatus|同意ステータス([VAMPConsentStatus](#vampconsentstatus))|
 ***
 
-#### setCoppaChildDirected
+#### setCoppaChildDirected(deprecated)
 ~~~objc
 + (void)setCoppaChildDirected:(BOOL)childDirected;
+~~~
+特定の年齢未満のユーザからのアクセスかどうかを設定します。  
+**YES**に設定した場合はIDFAを送りません。  
+COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
+これらの対象の国のユーザが特定の年齢未満の場合にはYESを設定してください。  
+以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
+(AdMob、FAN、AppLovin、Tapjoy)  
+※ v3.1.3からは非推奨です。代わりに[setChildDirected](#setchilddirected)を使用してください。
+
+#### パラメーター
+|名前|内容|
+|---|---|
+|childDirected|ユーザの年齢が特定の年齢未満かどうか|
+***
+
+#### isCoppaChildDirected(deprecated)
+~~~objc
++ (BOOL)isCoppaChildDirected;
+~~~
+[setCoppaChildDirected](#setcoppachilddirected)で設定した値を取得します。  
+※ v3.1.3からは[setChildDirected](#vampsetchilddirected)が追加されたので非推奨です。
+
+#### 戻り値
+[setCoppaChildDirected](#setcoppachilddirected)で設定した値。
+***
+
+#### setChildDirected
+~~~objc
++ (void)setChildDirected:(BOOL)childDirected;
 ~~~
 特定の年齢未満のユーザからのアクセスかどうかを設定します。  
 **YES**に設定した場合はIDFAを送りません。  
@@ -217,14 +246,28 @@ COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取�
 |childDirected|ユーザの年齢が特定の年齢未満かどうか|
 ***
 
-#### isCoppaChildDirected
+#### isChildDirected
 ~~~objc
-+ (BOOL)isCoppaChildDirected;
++ (BOOL)isChildDirected;
 ~~~
-[setCoppaChildDirected](#setcoppachilddirected)で設定した値を取得します。
+[setChildDirected](#setchilddirected)で設定した値を取得します。
 
 #### 戻り値
-[setCoppaChildDirected](#setcoppachilddirected)で設定した値。
+[setChildDirected](#setchilddirected)で設定した値。
+***
+
+#### setUnderAgeOfConsent
+~~~objc
++ (void)setUnderAgeOfConsent:(VAMPUnderAgeOfConsent)underAgeOfConsent;
+~~~
+GDPRの対象ユーザで特定の年齢未満であるかどうかを設定します。  
+以下のアドネットワークと連動します。  
+(AdMob、AppLovin、Tapjoy)
+
+#### パラメーター
+|名前|内容|
+|---|---|
+|underAgeOfConsent|特定の年齢未満のユーザかどうか ([VAMPUnderAgeOfConsent](#vampunderageofconsent) 参照)|
 ***
 
 #### SDKVersion
@@ -269,28 +312,6 @@ VAMPのSDKバージョン
 
 ##### 戻り値
 サポート対象OSなら**YES**、対象外なら**NO**
-***
-
-#### initializeAdnwSDK(deprecated)
-~~~objc
-- (void)initializeAdnwSDK:(NSString *)placementId;
-~~~
-~~~objc
-- (void)initializeAdnwSDK:(NSString *)placementId
-initializeState:(VAMPInitializeState)initializeState duration:(NSInteger)duration;
-~~~
-アプリ起動時に対象アドネットワークのSDKを初期化します。
-
-対象:AppLovin、maio、nend、UnityAds、Vungle、Tapjoy、MoPub  
-1アプリに複数の広告枠を利用中の場合でも、1回のみ実行してください。  
-※ v3.0.6から非推奨です。事前に広告を読み込みたい場合は[preload](#preload)を実行してください。
-
-##### パラメーター
-|名前|内容|
-|---|---|
-|placementId|広告枠ID|
-|initializeState|[VAMPInitializeState](#vampinitializestate)|
-|duration|アドネットワークSDKを呼び出す間隔（秒単位で指定）。最小4秒、最大60秒。デフォルトは10秒。 |
 ***
 
 #### getCountryCode
@@ -437,14 +458,6 @@ minutesは制限時間です。キャップ解除後、最初の視聴からこ�
 広告の表示開始に成功すれば**YES**、失敗すれば**NO**
 ***
 
-#### clearLoaded(deprecated)
-~~~objc
-- (void)clearLoaded;
-~~~
-準備済みの広告を破棄します。  
-~~clearLoadedを実行した後、再度loadをしなければshowはできません。~~  
-※ v3.0以降では、クリアせずに再load可能になったので廃止（deprecated）。
-
 ## Enumerations
 #### VAMPError
 [[エラーコード一覧|VAMP-iOS-API-Errors]]
@@ -456,16 +469,6 @@ minutesは制限時間です。キャップ解除後、最初の視聴からこ�
 |kVAMPGenderUnknown|不明|
 |kVAMPGenderMale|男性|
 |kVAMPGenderFemale|女性|
-***
-
-#### VAMPInitializeState
-|コード|内容|
-|---|---|
-|kVAMPInitializeStateAUTO|接続環境によって、WEIGHTとALL設定を自動的に切り替えます（Wi-Fi:ALL、キャリア回線:WEIGHT）|
-|kVAMPInitializeStateWEIGHT|配信比率が高いものをひとつ初期化します|
-|kVAMPInitializeStateALL|全アドネットワークを初期化します|
-|kVAMPInitializeStateWIFIONLY|Wi-Fi接続時のみ全アドネットワークの初期化を実行します。<br>added on 2017-07-27 SDK1.2.2|
-※デフォルトはAUTO。
 ***
 
 #### VAMPState
@@ -483,8 +486,16 @@ minutesは制限時間です。キャップ解除後、最初の視聴からこ�
 |kVAMPConsentStatusUnknown|不明|
 |kVAMPConsentStatusAccepted|ユーザの同意がある場合|
 |kVAMPConsentStatusDenied|ユーザが拒否した場合|
-
 ***
+
+#### VAMPUnderAgeOfConsent
+|名前|内容|
+|---|---|
+|kVAMPUnderAgeOfConsentUnknown|不明|
+|kVAMPUnderAgeOfConsentTrue|同意年齢未満のユーザに適した広告リクエストをする|
+|kVAMPUnderAgeOfConsentFalse|同意年齢未満のユーザに適した広告リクエストをしない|
+***
+
 ## VAMPDelegate Protocol
 ### Callback Methods
 #### vampDidReceive
@@ -557,20 +568,6 @@ EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生しま
 |error|[VAMPError](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Errors)|
 |placementId|広告枠ID|
 
-***
-#### vampDidFail(deprecated)
-~~~objc
-- (void)vampDidFail:(NSString *)placementId error:(VAMPError *)error;
-~~~
-広告が表示できないときに通知されます。  
-全てのアドネットワークの在庫がない、フリクエンシーキャップにかかるなど 
-v3.0で[didFailToLoadWithError](#didfailtoloadwitherror)と[didFailToShowWithError](#didfailtoshowwitherror)に変更されたので廃止予定。
-
-##### パラメーター
-|名前|内容|
-|---|---|
-|placementId|広告枠ID|
-|error|[VAMPError](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Errors)|
 ***
 
 #### vampDidExpired

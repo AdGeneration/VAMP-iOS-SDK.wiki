@@ -6,7 +6,7 @@
 
 |             |ver.          |
 |:-----------:|:------------:|
-|Xcode        |10.1   |
+|Xcode        |10.2   |
 
 ## SDKインストール手順
 
@@ -27,6 +27,9 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 	* AppLovinSDK.framework
 * AdMob
 	* GoogleMobileAds.framework
+    * GoogleAppMeasurement.framework
+    * GoogleUtilities.framework
+    * nanopb.framework
 * Facebook Audience Network
 	* FBAudienceNetwork.framework
 * maio
@@ -43,7 +46,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
     * MTGSDK.framework
     * MTGSDKReward.framework
 * MoPub
-    * MoPubSDKFramework.framework (※Simulator向けArchitectureは含んでいません。)
+    * MoPubSDKFramework.framework
 
 ### ~~2-1. RTB配信Player~~
 ~~* ADGPlayer~~
@@ -62,39 +65,36 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 #### VAMP.framework
 
-* AdSupport.framework（Optional）
-* SystemConfiguration.framework
+* AdSupport.framework
+* AVFoundation.framework
+* CoreLocation.framework
+* CoreMedia.framework
 * CoreTelephony.framework
 * MediaPlayer.framework
-* Security.framework
-* QuartzCore.framework
-* CoreGraphics.framework
+* SafariServices.framework
+* StoreKit.framework
+* SystemConfiguration.framework
+* UIKit.framework
+* WebKit.framework
 
 上記frameworkに加え、以下の各接続先アドネットワークに必要なframeworkを追加してください。
 
 #### AppLovinSDK.framework
 
-- AdSupport.framework(Optional)( * ) 
+- AdSupport.framework
 - AVFoundation.framework
-- CoreGraphics.framework( * ) 
+- CoreGraphics.framework
 - CoreMedia.framework
-- CoreTelephony.framework( * ) 
+- CoreTelephony.framework
+- SafariServices.framework
 - StoreKit.framework
-- SystemConfiguration.framework( * ) 
+- SystemConfiguration.framework
 - UIKit.framework
-- WebKit.framework(Optional)( * ) 
-
-( * )は VAMP.frameworkでも参照しています。
+- WebKit.framework
+- libz.tbd
 
 #### FBAudienceNetwork.framework
-
-- AdSupport.framework(Optional)( * ) 
-- StoreKit.framework
-- CoreMotion.framework
-
-( * ) はVAMP.frameworkでも参照しています。  
-
-※ FBAudienceNetwork.framework(v5.0.0)では以下のframeworkを追加しないとクラッシュします
+※ FBAudienceNetwork.framework(v5.0.0以降)では以下のframeworkを追加しないとクラッシュします
 - CoreFoundation.framework(Optional)
 
 #### Maio.framework
@@ -103,22 +103,23 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 #### NendAd.framework
 
-- AdSupport.framework(Optional)( * ) 
-- Security.framework( * ) 
+- AdSupport.framework
+- Security.framework
 - ImageIO.framework
 - AVFoundation.framework
 - CoreMedia.framework
-- SystemConfiguration.framework( * ) 
+- SystemConfiguration.framework
 - WebKit.framework
-
-( * ) はVAMP.frameworkでも参照しています。
+- CoreLocation.framework(Optional)
+- CoreMotion.framework(Optional)
+- CoreTelephony.framework(Optional)
 
 #### Tapjoy.framework
 
-- AdSupport.framework(Optional)( * ) 
+- AdSupport.framework
 - CFNetwork.framework
 - CoreData.framework
-- CoreGraphics.framework( * ) 
+- CoreGraphics.framework
 - CoreLocation.framework (SDK 11.9.0 以降ではオプション)
 - CoreMotion.framework
 - CoreTelephony.framework (古いバージョンのiOSと互換性が必要な場合はオプション)
@@ -129,18 +130,16 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - libxml2
 - libz
 - MapKit.framework
-- MediaPlayer.framework( * ) 
+- MediaPlayer.framework
 - MessageUI.framework (SDK 11.9.0 以降では不要)
 - MobileCoreServices.framework
 - PassKit.framework(古いバージョンのiOSと互換性が必要な場合はオプション)
-- QuartzCore.framework( * ) 
-- Security.framework( * ) 
+- QuartzCore.framework
+- Security.framework
 - StoreKit.framework (古いバージョンのiOSと互換性が必要な場合はオプション)
 - SystemConfiguration.framework
 - UIKit.framework
 - WebKit.framework
-
-( * ) はVAMP.frameworkでも参照しています。
 
 #### UnityAds.framework
 
@@ -148,64 +147,68 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 #### VungleSDK.framework
 
-- AdSupport.framework(Optional)( * ) 
+- AdSupport.framework
 - AudioToolbox.framework
 - AVFoundation.framework
 - CFNetwork.framework
-- CoreGraphics.framework( * ) 
+- CoreGraphics.framework
 - CoreMedia.framework
 - Foundation.framework
 - libz.dylib or libz.tbd
-- libsqlite3.dylib or libsqlite3.tbd
-- MediaPlayer.framework( * ) 
-- QuartzCore.framework( * ) 
+- MediaPlayer.framework
+- QuartzCore.framework
 - StoreKit.framework
-- SystemConfiguration.framework( * ) 
+- SystemConfiguration.framework
 - UIKit.framework
 - WebKit.framework
-
-( * ) はVAMP.frameworkでも参照しています。
+- Foundation.framework
 
 #### MTGSDK.framework
-- AdSupport.framwork(Optional)( * ) 
-- CoreGraphics.framework( * ) 
+- CoreGraphics.framework
 - Foundation.framework
 - UIKit.framework
 - libsqlite3.tbd or libsqlite3.dylib
 - libz.tbd or libz.dylib
+- AdSupport.framework
 - StoreKit.framewrok
-- QuartzCore.framework( * ) 
+- QuartzCore.framework
 - CoreLocation.framework
-- CoreTelephony.framework( * ) 
+- CoreTelephony.framework
 - MobileCoreServices.framework
 - Accelerate.framework
 - AVFoundation.framework
 - WebKit.framework
 
-( * ) はVAMP.frameworkでも参照しています。
-
 #### MoPub.framework
-- AdSupport.framework(Optional)( * ) 
+- AdSupport.framework
 - AVFoundation.framework
-- CoreGraphics.framework( * ) 
+- CoreGraphics.framework
 - CoreLocation.framework
 - CoreMedia.framework
-- CoreTelephony.framework( * ) 
+- CoreTelephony.framework
 - Foundation.framework
-- MediaPlayer.framework( * ) 
+- MediaPlayer.framework
 - MessageUI.framework
-- QuartzCore.framework( * ) 
+- QuartzCore.framework
 - SafariServices.framework
 - StoreKit.framework
-- SystemConfiguration.framework( * ) 
+- SystemConfiguration.framework
 - UIKit.framework
 - WebKit.framework
-
-( * ) はVAMP.frameworkでも参照しています。
 
 #### Build Settingsの修正
 
 Build SettiongsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
+
+#### AdMobの設定
+AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があります。  
+```xml
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-3940256099942544~1458002511</string>
+```
+※上記のIDはTest IDなので実際のapp IDを使用してください。
+もし追加していない場合は以下のメッセージがログに出力され、クラッシュします。  
+"The Google Mobile Ads SDK was initialized incorrectly."
 
 ### Swiftでの実装
 
