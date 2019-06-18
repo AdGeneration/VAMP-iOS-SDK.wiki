@@ -1,4 +1,4 @@
-Version： v3.1.3
+Version： v3.1.4
 
 対応OS： 9.0以降
 ## API Reference
@@ -105,7 +105,7 @@ Version： v3.1.3
 ~~~
 ログを詳細に出力するデバッグモードを設定します（デフォルトはNO）。  
 以下のアドネットワークのデバッグモードと連動します。  
-対象:RTB、AppLovin、FAN、nend、UnityAds、Vungle、Tapjoy、MoPub  
+対象:RTB、AppLovin、FAN、nend、UnityAds、Vungle、Tapjoy、MoPub、TikTok  
 
 ##### パラメーター
 |名前|内容|

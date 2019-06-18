@@ -47,6 +47,9 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
     * MTGSDKReward.framework
 * MoPub
     * MoPubSDKFramework.framework
+* TikTok Audience Network
+    * BUAdSDK.framework
+    * BUAdSDK.bundle
 
 ### ~~2-1. RTB配信Player~~
 ~~* ADGPlayer~~
@@ -196,6 +199,21 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - UIKit.framework
 - WebKit.framework
 
+#### BUAdSDK.framework
+- StoreKit.framework
+- MobileCoreServices.framework
+- WebKit.framework
+- MediaPlayer.framework
+- CoreMedia.framework
+- AVFoundation.framework
+- CoreTelephony.framework
+- SystemConfiguration.framework
+- AdSupport.framework
+- CoreMotion.framework
+- libresolv.9.tbd
+- libc++.tbd
+- libz.tbd
+
 #### Build Settingsの修正
 
 Build SettiongsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
@@ -209,6 +227,18 @@ AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があり�
 ※上記のIDはTest IDなので実際のapp IDを使用してください。
 もし追加していない場合は以下のメッセージがログに出力され、クラッシュします。  
 "The Google Mobile Ads SDK was initialized incorrectly."
+
+#### TikTok Audience Networkの設定
+プロジェクトplistファイルでApp Transport Security Settingsを追加するには、まず左側の展開矢印をクリックし、さらに右側のプラスマークをクリックすると、自動的にAllow Arbitrary Loadsオプションが追加され、値がYESに変更されます。  
+TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、広告主のクリエイティブが非HTTPSの場合もあります。
+
+```xml
+<key>NSAppTransportSecurity</key>
+<dict>
+<key>NSAllowsArbitraryLoads</key>
+<true/>
+</dict>
+```
 
 ### Swiftでの実装
 
