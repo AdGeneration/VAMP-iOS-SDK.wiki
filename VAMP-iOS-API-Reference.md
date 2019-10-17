@@ -1,4 +1,4 @@
-Version： v3.1.4
+Version： v3.1.5
 
 対応OS： 9.0以降
 ## API Reference
@@ -209,7 +209,7 @@ dateFromComponents:components];
 COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
 これらの対象の国のユーザが特定の年齢未満の場合にはYESを設定してください。  
 以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、Tapjoy)  
+(AdMob、FAN、Tapjoy、AppLovin)  
 ※ v3.1.3からは非推奨です。代わりに[setChildDirected](#setchilddirected)を使用してください。
 
 #### パラメーター
@@ -238,7 +238,7 @@ COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取�
 COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
 これらの対象の国のユーザが特定の年齢未満の場合にはYESを設定してください。  
 以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、Tapjoy)
+(AdMob、FAN、Tapjoy、AppLovin)
 
 #### パラメーター
 |名前|内容|

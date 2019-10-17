@@ -25,6 +25,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 ### 2. 接続先アドネットワークSDKのインストール
 * AppLovin
 	* AppLovinSDK.framework
+	* AppLovinSDKResources.bundle
 * AdMob
 	* GoogleMobileAds.framework
     * GoogleAppMeasurement.framework
@@ -32,6 +33,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
     * nanopb.framework
 * Facebook Audience Network
 	* FBAudienceNetwork.framework
+    * FBSDKCoreKit.framework
 * maio
 	* Maio.framework
 * nend
@@ -99,7 +101,6 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 #### FBAudienceNetwork.framework
 ※ FBAudienceNetwork.framework(v5.0.0以降)では以下のframeworkを追加しないとクラッシュします
 - CoreFoundation.framework(Optional)
-
 #### Maio.framework
 
 なし
