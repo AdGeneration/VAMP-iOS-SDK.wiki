@@ -6,7 +6,7 @@
 
 |             |ver.          |
 |:-----------:|:------------:|
-|Xcode        |10.2   |
+|Xcode        |11.2.1   |
 
 ## SDKインストール手順
 
@@ -20,7 +20,6 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 
 ダウンロードしたVAMP.embeddedframeworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。  
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。  
-※ MoPubを使用される場合はMoPubSDKFramework.frameworkをGeneralタブのEmbedded Binariesに追加してください。
 
 ### 2. 接続先アドネットワークSDKのインストール
 * AppLovin
@@ -28,12 +27,12 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 	* AppLovinSDKResources.bundle
 * AdMob
 	* GoogleMobileAds.framework
-    * GoogleAppMeasurement.framework
-    * GoogleUtilities.framework
-    * nanopb.framework
+  * GoogleAppMeasurement.framework
+  * GoogleUtilities.framework
+  * nanopb.framework
 * Facebook Audience Network
 	* FBAudienceNetwork.framework
-    * FBSDKCoreKit.framework
+  * FBSDKCoreKit.framework
 * maio
 	* Maio.framework
 * nend
@@ -45,13 +44,13 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 * Vungle
 	* VungleSDK.framework
 * Mintegral
-    * MTGSDK.framework
-    * MTGSDKReward.framework
+  * MTGSDK.framework
+  * MTGSDKReward.framework
 * MoPub
-    * MoPubSDKFramework.framework
+  * MoPubSDKFramework.framework
 * TikTok Audience Network
-    * BUAdSDK.framework
-    * BUAdSDK.bundle
+  * BUAdSDK.framework
+  * BUAdSDK.bundle
 
 ### ~~2-1. RTB配信Player~~
 ~~* ADGPlayer~~
@@ -87,6 +86,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 #### AppLovinSDK.framework
 
 - AdSupport.framework
+- Audiotoolbox.framework
 - AVFoundation.framework
 - CoreGraphics.framework
 - CoreMedia.framework
@@ -94,6 +94,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - SafariServices.framework
 - StoreKit.framework
 - SystemConfiguration.framework
+- SafariServices.framework
 - UIKit.framework
 - WebKit.framework
 - libz.tbd
@@ -135,7 +136,6 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - libz
 - MapKit.framework
 - MediaPlayer.framework
-- MessageUI.framework (SDK 11.9.0 以降では不要)
 - MobileCoreServices.framework
 - PassKit.framework(古いバージョンのiOSと互換性が必要な場合はオプション)
 - QuartzCore.framework
@@ -150,8 +150,9 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 なし
 
 #### VungleSDK.framework
-
+- CoreFoundation.framework
 - AdSupport.framework
+- Support.framework
 - AudioToolbox.framework
 - AVFoundation.framework
 - CFNetwork.framework
@@ -176,10 +177,8 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - AdSupport.framework
 - StoreKit.framewrok
 - QuartzCore.framework
-- CoreLocation.framework
 - CoreTelephony.framework
 - MobileCoreServices.framework
-- Accelerate.framework
 - AVFoundation.framework
 - WebKit.framework
 
@@ -206,18 +205,23 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - WebKit.framework
 - MediaPlayer.framework
 - CoreMedia.framework
+- CoreLocation.framework
 - AVFoundation.framework
 - CoreTelephony.framework
 - SystemConfiguration.framework
 - AdSupport.framework
 - CoreMotion.framework
+- Accelerate.framework
 - libresolv.9.tbd
 - libc++.tbd
 - libz.tbd
+- libsqlite3.tbd
+- Detailed Steps:
+- Add the imageio. framework if the above dependency library is still reporting errors.
 
 #### Build Settingsの修正
 
-Build SettiongsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
+Build SettingsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
 
 #### AdMobの設定
 AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があります。  
@@ -271,7 +275,6 @@ class VideoSingleViewController:UIViewController, VAMPDelegate {
         self.adReward = VAMP()       
         self.adReward.setPlacementId(self.pubId)
         self.adReward.delegate = self
-        self.adReward.setRootViewController(self)
     }
 ```
 
@@ -288,7 +291,7 @@ AdGeneration管理画面で発行された広告枠IDを*****に設定します�
 #### 表示（再生）
 
 ```swift
-    self.adReward.show()
+    self.adReward.show(from: self)
 ```
 
 ##### 広告枠ID
@@ -328,7 +331,6 @@ VAMP.frameworkをインポートして、VAMPデリゲートをセットして�
       self.adReward = [[VAMP alloc] init];
       [self.adReward setPlacementId:pubId];
       self.adReward.delegate = self;
-      [self.adReward setRootViewController:self];
   }
 ```
 
@@ -337,7 +339,7 @@ AdGeneration管理画面で発行された広告枠IDを*****に設定します�
 #### 広告の読み込み
 
 ```objc
-    [self.adReward load]
+    [self.adReward load];
 ```
 
 広告の読み込み完了時にはvampDidReceiveが通知されます。
@@ -345,13 +347,13 @@ AdGeneration管理画面で発行された広告枠IDを*****に設定します�
 #### 表示（再生）
 
 ```objc
-    [self.adReward show]
+    [self.adReward showFromViewController:self];
 ```
 
 ##### 広告枠ID
 
 ```objc
-    [self.adReward setPlacementId:pubId]
+    [self.adReward setPlacementId:pubId];
 ```
 
 AdGenerationの管理画面から取得してください。
@@ -368,8 +370,8 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 ```objc
 - (void)vampDidReceive:(NSString *)placementId adnwName:(NSString *)adnwName;
 ```
-
-広告のロードが成功したタイミングで呼び出されます。
+広告のロードが成功したタイミングで呼び出されます。  
+※v3.1.6からvampDidReceiveは非推奨です。  
 
 #### 失敗
 vampDidFailはv3.0.0からdeprecated
@@ -399,7 +401,7 @@ vampDidFailはv3.0.0からdeprecated
 #### 広告を閉じる
 
 ```objc
-- (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName;
+- (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName adClicked:(BOOL)adClicked;
 ```
 広告を閉じたタイミングで呼び出されます。
 

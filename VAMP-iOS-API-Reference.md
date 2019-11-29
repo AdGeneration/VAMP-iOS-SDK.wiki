@@ -1,4 +1,4 @@
-Version： v3.1.5
+Version： v3.1.6
 
 対応OS： 9.0以降
 ## API Reference
@@ -19,20 +19,23 @@ Version： v3.1.5
         [+ isChildDirected](#ischilddirected)  
         [+ setUnderAgeOfConsent](#setunderageofconsent)  
         [+ SDKVersion](#sdkversion)  
-        [- setPlacementId](#setplacementid)  
         [+ SupportedOSVersion](#supportedosversion)  
         [+ isSupprtedOSVersion](#issupportedosversion)  
-        [+ getCountryCode](#getcountrycode)  
+        [+ getCountryCode (deprecated)](#getcountrycodedeprecated)  
+        [+ getLocation](#getlocation)  
         [+ setFrequencyCap](#setfrequencycap)  
         [+ clearFrequencyCap](#clearfrequencycap)  
         [+ isFrequencyCapped](#isfrequencycapped)  
         [+ getFrequencyCappedStatus](#getfrequencycappedstatus)  
         [+ resetFrequencyCap](#resetfrequencycap)  
         [+ resetFrequencyCapAll](#resetfrequencycapall)  
+        [- setPlacementId](#setplacementid)  
+        [- setRootViewController (deprecated)](#setrootviewcontrollerdeprecated)  
         [- load](#load)  
         [- preload](#preload)  
         [- isReady](#isready)  
-        [- show](#show)  
+        [- show (deprecated)](#showdeprecated)  
+        [- showFromViewController](#showfromviewcontroller)  
 - Enumerations
     - [VAMPError](#vamperror)
     - [VAMPGender](#vampgender)
@@ -41,8 +44,10 @@ Version： v3.1.5
     - [VAMPUnderAgeOfConsent](#vampunderageofconsent)
 - [VAMPDelegate Protocol](#vampdelegate-protocol)
     - Callback Methods  
-        [- vampDidReceive](#vampdidreceive)  
+        [- vampDidReceive (deprecated)](#vampdidreceivedeprecated)  
+        [- vampDidOpen](#vampdidopen)  
         [- vampDidComplete](#vampdidcomplete)  
+        [- vampDidClose (deprecated)](#vampdidclosedeprecated)  
         [- vampDidClose](#vampdidclose)  
         [- didFailToLoadWithError](#didfailtoloadwitherror)  
         [- didFailToShowWithError](#didfailtoshowwitherror)  
@@ -54,7 +59,7 @@ Version： v3.1.5
     - Methods  
         [+ defaultConfiguration](#defaultconfiguration)  
     - Properties  
-        [- playercancelable](#playercancelable)  
+        [- playerCancelable](#playercancelable)  
         [- playerAlertTitleText](#playeralerttitletext)  
         [- playerAlertBodyText](#playeralertbodytext)  
         [- playerAlertCloseButtonText](#playeralertclosebuttontext)  
@@ -66,6 +71,10 @@ Version： v3.1.5
         [timeLimit](#timelimit)  
         [impressions](#impressions)  
         [remainingTime](#remainingtime)  
+- [VAMPLocation Class](#vamplocation-class)
+    - Properties  
+        [- countryCode](#countrycode)  
+        [- region](#region)
 
 ***
 ## VAMP Class
@@ -79,7 +88,7 @@ Version： v3.1.5
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**NO**に設定してください（デフォルトはNO）。    
 以下のアドネットワークのテストモードと連動します。  
-対象: AdMob、AppLovin、FAN、maio、nend、UnityAds、Mintegral、MoPub  
+対象: AdMob、FAN、maio、nend、UnityAds、Mintegral、MoPub  
 テストモードの場合はRTB案件は配信されません。
 
 
@@ -280,18 +289,6 @@ VAMPのSDKバージョンを返却します。例）v1.2.1
 VAMPのSDKバージョン
 ***
 
-#### setPlacementId
-~~~objc
-- (void)setPlacementId:(NSString *)placementId;
-~~~
-アドジェネ広告枠IDをセットします。
-
-##### パラメーター
-|名前|内容|
-|---|---|
-|placementId|広告枠ID|
-***
-
 #### SupportedOSVersion
 ~~~objc
 + (float)SupportedOSVersion;
@@ -314,7 +311,7 @@ VAMPのSDKバージョン
 サポート対象OSなら**YES**、対象外なら**NO**
 ***
 
-#### getCountryCode
+#### getCountryCode(deprecated)
 ~~~objc
 + (void)getCountryCode:(void (^)(NSString *countryCode))completionHandler;
 ~~~
@@ -331,9 +328,17 @@ IPから国を判別できなかった、リクエストがタイムアウトし
 |completionHandler|国コードを取得するためのハンドラー|
 ***
 
+#### getLocation
+~~~objc
++ (void)getLocation:(void (^)(VAMPLocation *))completionHandler;
+~~~
+国の情報(国コード、地域)を取得します。  
+取得できる情報については、[VAMPLocation](#vamplocation-class)をご覧ください。  
+※ added on v3.1.6
+
 #### setFrequencyCap
 ~~~objc
-+ (void)setFrequencyCap:(NSString *)placementId; impressions:(NSUInteger)impressions minutes:(NSUInteger)minutes
++ (void)setFrequencyCap:(NSString *)placementId impressions:(NSUInteger)impressions minutes:(NSUInteger)minutes
 ~~~
 特定の広告枠IDに対してフリークエンシーキャップの設定をします。  
 
@@ -417,6 +422,33 @@ minutesは制限時間です。キャップ解除後、最初の視聴からこ�
 全ての広告枠IDのフリークエンシーキャップ機能を無効にします。
 ***
 
+#### setPlacementId
+~~~objc
+- (void)setPlacementId:(NSString *)placementId;
+~~~
+アドジェネ広告枠IDをセットします。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+***
+
+#### setRootViewController(deprecated)
+~~~objc
+- (void)setRootViewController:(nullable UIViewController *)rootViewController;
+~~~
+ViewControllerを設定します。  
+指定したViewControllerから広告画面が表示されます。  
+
+※ v3.1.6からは非推奨です。
+
+##### パラメータ＾
+|名前|内容|
+|---|---|
+|rootViewController|広告画面を表示するViewController|
+***
+
 #### load
 ~~~objc
 - (void)load;
@@ -441,19 +473,33 @@ minutesは制限時間です。キャップ解除後、最初の視聴からこ�
 - (BOOL)isReady;
 ~~~
 広告を表示する準備が完了しているか確認します。  
-[show](#show)で広告を表示する前に、load済みかどうかを確認するためのメソッドです。
+[showfromviewcontroller](#showfromviewcontroller)で広告を表示する前に、load済みかどうかを確認するためのメソッドです。
 
 ##### 戻り値
 広告表示をする準備が完了していれば**YES**、そうでなければ**NO**
 ***
 
-#### show
+#### show(deprecated)
 ~~~objc
 - (BOOL)show;
 ~~~
 広告を表示します。※動画が再生されます。  
 ※show実行時には、[vampDidClose](#vampdidclose)を受け取るまでは[load](#load)を実行しないでください。
 
+※ v3.1.6からは非推奨です。代わりに[showFromViewController](#showfromviewcontroller)を使用してください。  
+##### 戻り値
+広告の表示開始に成功すれば**YES**、失敗すれば**NO**
+***
+
+
+#### showFromViewController
+~~~objc
+- (BOOL)showFromViewController:(UIViewController *)viewController;
+~~~
+広告を表示します。※動画が再生されます。  
+※show実行時には、[vampDidClose](#vampdidclose)を受け取るまでは[load](#load)を実行しないでください。  
+
+※ added on v3.1.6
 ##### 戻り値
 広告の表示開始に成功すれば**YES**、失敗すれば**NO**
 ***
@@ -498,11 +544,28 @@ minutesは制限時間です。キャップ解除後、最初の視聴からこ�
 
 ## VAMPDelegate Protocol
 ### Callback Methods
-#### vampDidReceive
+#### vampDidReceive(deprecated)
 ~~~objc
 - (void)vampDidReceive:(NSString *)placementId adnwName:(NSString *)adnwName;
 ~~~
-広告表示が可能になると通知されます（優先順位よりスピード優位）。
+広告表示が可能になると通知されます（優先順位よりスピード優位）。  
+※ v3.1.6からは非推奨です
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|adnwName|アドネットワーク名|
+***
+#### vampDidOpen
+~~~objc
+- (void)vampDidOpen:(NSString *)placementId adnwName:(NSString *)adnwName;
+~~~
+広告が表示されると通知されます。  
+アドネットワークから表示開始時 (表示開始の通知がなければ、表示開始直前)の通知を受け取ったタイミングで通知されます。  
+
+アドネットワークによって発生タイミングが異なります。  
+※ added on v3.1.6
 
 ##### パラメーター
 |名前|内容|
@@ -528,18 +591,37 @@ UnityAds、Vungleのみエンドカードを閉じたタイミングで発生し
 |adnwName|アドネットワーク名|
 ***
 
-#### vampDidClose
+#### vampDidClose(deprecated)
 ~~~objc
 - (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName
 ~~~
 広告（動画プレーヤー、エンドカード）が閉じられたタイミングで通知されます。  
-※ユーザキャンセルなども含むので、インセンティブ付与は[vampDidComplete](#vampdidcomplete)で判定すること
+※ユーザキャンセルなども含むので、インセンティブ付与は[vampDidComplete](#vampdidcomplete)で判定すること  
+
+※ v3.1.6からは非推奨です。
 
 ##### パラメーター
 |名前|内容|
 |---|---|
 |placementId|広告枠ID|
 |adnwName|アドネットワーク名|
+***
+
+#### vampDidClose
+~~~objc
+- (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName adClicked:(BOOL)adClicked;
+~~~
+広告（動画プレーヤー、エンドカード）が閉じられたタイミングで通知されます。  
+※ユーザキャンセルなども含むので、インセンティブ付与は[vampDidComplete](#vampdidcomplete)で判定すること  
+
+※ added on v3.1.6
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|placementId|広告枠ID|
+|adnwName|アドネットワーク名|
+|adClicked|広告がクリックされたかどうか(発生条件はアドネットワークにより異なります)|
 ***
 
 #### didFailToLoadWithError
@@ -726,3 +808,33 @@ VAMPの内部状態が遷移したときに通知されます。
 ~~~
 フリークエンシーキャップ機能が有効である場合、次に視聴回数がリセットされるまでの残り時間を返却します。
 ***
+
+## VAMPLocation Class
+
+### Properties
+#### countryCode
+~~~objc
+@property (nonatomic, copy, readonly) NSString *countryCode;
+~~~
+国コード  
+2文字の国コード(JP,USなど)を取得します。  
+
+IPから国を判別できなかった、リクエストがタイムアウトしたなど、
+正常に値が返せない場合は"99"が返却されます。  
+
+[UnityPluginで国判定するサンプル](https://gist.github.com/mukae-ss/9131fa350e09db77dbab247500c94750)
+***
+
+#### region
+~~~objc
+@property (nonatomic, copy, readonly) NSString *region;
+~~~
+地域コード  
+  
+地域コードはISO_3166-2に準拠したコードを返します。  
+[ISO_3166-2(JP)](https://en.wikipedia.org/wiki/ISO_3166-2:JP)  
+[ISO_3166-2(US)](https://en.wikipedia.org/wiki/ISO_3166-2:US)  
+
+リクエストがタイムアウトしたり、地域コードが取得できなかった場合は、空文字が返却されます。  
+
+ ***
