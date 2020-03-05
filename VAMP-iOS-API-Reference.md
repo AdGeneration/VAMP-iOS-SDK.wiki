@@ -1,4 +1,4 @@
-Version： v3.1.6
+Version： v3.2.0
 
 対応OS： 9.0以降
 ## API Reference
@@ -13,8 +13,6 @@ Version： v3.1.6
         [+ setGender](#setgender)  
         [+ setBirthday](#setbirthday)  
         [+ setUserConsent](#setuserconsent)  
-        [+ setCoppaChildDirected (deprecated)](#setcoppachilddirecteddeprecated)  
-        [+ isCoppaChildDirected (deprecated)](#iscoppachilddirecteddeprecated)  
         [+ setChildDirected](#setchilddirected)  
         [+ isChildDirected](#ischilddirected)  
         [+ setUnderAgeOfConsent](#setunderageofconsent)  
@@ -29,6 +27,7 @@ Version： v3.1.6
         [+ getFrequencyCappedStatus](#getfrequencycappedstatus)  
         [+ resetFrequencyCap](#resetfrequencycap)  
         [+ resetFrequencyCapAll](#resetfrequencycapall)  
+        [+ setRewardKey](#setrewardkey)  
         [- setPlacementId](#setplacementid)  
         [- setRootViewController (deprecated)](#setrootviewcontrollerdeprecated)  
         [- load](#load)  
@@ -44,16 +43,15 @@ Version： v3.1.6
     - [VAMPUnderAgeOfConsent](#vampunderageofconsent)
 - [VAMPDelegate Protocol](#vampdelegate-protocol)
     - Callback Methods  
-        [- vampDidReceive (deprecated)](#vampdidreceivedeprecated)  
-        [- vampDidOpen](#vampdidopen)  
-        [- vampDidComplete](#vampdidcomplete)  
-        [- vampDidClose (deprecated)](#vampdidclosedeprecated)  
-        [- vampDidClose](#vampdidclose)  
+        [- didReceiveAd (deprecated)](#didreceiveaddeprecated)  
+        [- didOpenAd](#didopenad)  
+        [- didCompleteAd](#didcompletead)  
+        [- didCloseAd](#didclosead)  
         [- didFailToLoadWithError](#didfailtoloadwitherror)  
         [- didFailToShowWithError](#didfailtoshowwitherror)  
-        [- vampDidExpired](#vampdidexpired)  
-        [- vampLoadStart](#vamploadstart)  
-        [- vampLoadResult](#vamploadresult)  
+        [- didExpireWithPlacementId](#didexpirewithplacementid)  
+        [- loadStartAd](#loadstartad)  
+        [- loadResultAd](#loadresultad)  
         [- vampDidChangeState](#vampdidchangestate)
 - [VAMPConfiguration Class](#vampconfiguration-class)
     - Methods  
@@ -73,8 +71,13 @@ Version： v3.1.6
         [remainingTime](#remainingtime)  
 - [VAMPLocation Class](#vamplocation-class)
     - Properties  
-        [- countryCode](#countrycode)  
-        [- region](#region)
+        [countryCode](#countrycode)  
+        [region](#region)  
+- [VAMPAd Class](#vampad-class)  
+    - Properties  
+        [adnwName](#adnwname)  
+        [placementId](#placementid)  
+        [seqId](#seqid)  
 
 ***
 ## VAMP Class
@@ -88,7 +91,7 @@ Version： v3.1.6
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**NO**に設定してください（デフォルトはNO）。    
 以下のアドネットワークのテストモードと連動します。  
-対象: AdMob、FAN、maio、nend、UnityAds、Mintegral、MoPub  
+対象: AdMob、FAN、maio、nend、UnityAds、FIVE  
 テストモードの場合はRTB案件は配信されません。
 
 
@@ -114,7 +117,7 @@ Version： v3.1.6
 ~~~
 ログを詳細に出力するデバッグモードを設定します（デフォルトはNO）。  
 以下のアドネットワークのデバッグモードと連動します。  
-対象:RTB、AppLovin、FAN、nend、UnityAds、Vungle、Tapjoy、MoPub、TikTok  
+対象:RTB、AppLovin、FAN、nend、UnityAds、Tapjoy、TikTok  
 
 ##### パラメーター
 |名前|内容|
@@ -164,7 +167,7 @@ IPを元に以下の国からのアクセスかを判定します。
 + (void)setGender:(VAMPGender)gender;
 ~~~
 アドネットワークSDKのユーザ属性ターゲティング機能に性別を設定します。  
-対応アドネットワーク：~~AdMob~~（v7.31.0でdeprecated）、nend、Mintegral
+対応アドネットワーク：~~AdMob~~（v7.31.0でdeprecated）、nend
 
 ##### パラメーター
 |名前|内容|
@@ -188,7 +191,7 @@ NSDate *birthday = [[[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIde
 dateFromComponents:components];
 [VAMP setBirthday:birthday];
 ~~~
-対応アドネットワーク：~~AdMob~~、nend、Mintegral
+対応アドネットワーク：~~AdMob~~、nend
 
 ##### パラメーター
 |名前|内容|
@@ -209,35 +212,6 @@ dateFromComponents:components];
 |consentStatus|同意ステータス([VAMPConsentStatus](#vampconsentstatus))|
 ***
 
-#### setCoppaChildDirected(deprecated)
-~~~objc
-+ (void)setCoppaChildDirected:(BOOL)childDirected;
-~~~
-特定の年齢未満のユーザからのアクセスかどうかを設定します。  
-**YES**に設定した場合はIDFAを送りません。  
-COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
-これらの対象の国のユーザが特定の年齢未満の場合にはYESを設定してください。  
-以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、Tapjoy、AppLovin)  
-※ v3.1.3からは非推奨です。代わりに[setChildDirected](#setchilddirected)を使用してください。
-
-#### パラメーター
-|名前|内容|
-|---|---|
-|childDirected|ユーザの年齢が特定の年齢未満かどうか|
-***
-
-#### isCoppaChildDirected(deprecated)
-~~~objc
-+ (BOOL)isCoppaChildDirected;
-~~~
-[setCoppaChildDirected](#setcoppachilddirected)で設定した値を取得します。  
-※ v3.1.3からは[setChildDirected](#vampsetchilddirected)が追加されたので非推奨です。
-
-#### 戻り値
-[setCoppaChildDirected](#setcoppachilddirected)で設定した値。
-***
-
 #### setChildDirected
 ~~~objc
 + (void)setChildDirected:(BOOL)childDirected;
@@ -247,7 +221,7 @@ COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取�
 COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
 これらの対象の国のユーザが特定の年齢未満の場合にはYESを設定してください。  
 以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、Tapjoy、AppLovin)
+(AdMob、FAN、Tapjoy、AppLovin、FIVE)
 
 #### パラメーター
 |名前|内容|
@@ -271,7 +245,7 @@ COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取�
 ~~~
 GDPRの対象ユーザで特定の年齢未満であるかどうかを設定します。  
 以下のアドネットワークと連動します。  
-(AdMob、AppLovin、Tapjoy)
+(AdMob、AppLovin、Tapjoy、FIVE)
 
 #### パラメーター
 |名前|内容|
@@ -422,6 +396,17 @@ minutesは制限時間です。キャップ解除後、最初の視聴からこ�
 全ての広告枠IDのフリークエンシーキャップ機能を無効にします。
 ***
 
+#### setRewardKey
+~~~obj
++ (void)setRewardKey:(nullable NSString *)rewardKey;
+~~~
+リワードキーを設定します。
+
+##### パラメーター
+|名前|内容|
+|---|---|
+|rewardKey|リワードキー|
+
 #### setPlacementId
 ~~~objc
 - (void)setPlacementId:(NSString *)placementId;
@@ -465,7 +450,7 @@ ViewControllerを設定します。
 事前に広告を取得します。  
 広告を取得するのに時間がかかるため（動画ファイル、プレイアブルのダウンロード）、  
 事前に在庫を確保しておき、ユーザを待たせることなく広告を表示するための機能です。  
-※[load](#load)との違いとして、preloadを実行した結果（[vampLoadResult](#vamploadresult)、[didFailToLoadWithError](#didFailToLoadWithError)など）はリスナーで受け取ることはできません。
+※[load](#load)との違いとして、preloadを実行した結果（[loadResultAd](#loadresultad)、[didFailToLoadWithError](#didFailToLoadWithError)など）はリスナーで受け取ることはできません。
 ***
 
 #### isReady
@@ -484,7 +469,7 @@ ViewControllerを設定します。
 - (BOOL)show;
 ~~~
 広告を表示します。※動画が再生されます。  
-※show実行時には、[vampDidClose](#vampdidclose)を受け取るまでは[load](#load)を実行しないでください。
+※show実行時には、[didCloseAd](#didclosead)を受け取るまでは[load](#load)を実行しないでください。
 
 ※ v3.1.6からは非推奨です。代わりに[showFromViewController](#showfromviewcontroller)を使用してください。  
 ##### 戻り値
@@ -497,7 +482,7 @@ ViewControllerを設定します。
 - (BOOL)showFromViewController:(UIViewController *)viewController;
 ~~~
 広告を表示します。※動画が再生されます。  
-※show実行時には、[vampDidClose](#vampdidclose)を受け取るまでは[load](#load)を実行しないでください。  
+※show実行時には、[didCloseAd](#didclosead)を受け取るまでは[load](#load)を実行しないでください。  
 
 ※ added on v3.1.6
 ##### 戻り値
@@ -544,9 +529,9 @@ ViewControllerを設定します。
 
 ## VAMPDelegate Protocol
 ### Callback Methods
-#### vampDidReceive(deprecated)
+#### didReceiveAd(deprecated)
 ~~~objc
-- (void)vampDidReceive:(NSString *)placementId adnwName:(NSString *)adnwName;
+- (void)vamp:(VAMP *)vamp didReceiveAd:(VAMPAd *)ad;
 ~~~
 広告表示が可能になると通知されます（優先順位よりスピード優位）。  
 ※ v3.1.6からは非推奨です
@@ -554,107 +539,97 @@ ViewControllerを設定します。
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|vamp|VAMPオブジェクト|
+|ad|VAMPAdオブジェクト|
 ***
-#### vampDidOpen
+
+#### didOpenAd
 ~~~objc
-- (void)vampDidOpen:(NSString *)placementId adnwName:(NSString *)adnwName;
+- (void)vamp:(VAMP *)vamp didOpenAd:(VAMPAd *)ad;
 ~~~
 広告が表示されると通知されます。  
 アドネットワークから表示開始時 (表示開始の通知がなければ、表示開始直前)の通知を受け取ったタイミングで通知されます。  
 
 アドネットワークによって発生タイミングが異なります。  
-※ added on v3.1.6
+※ added on v3.2.0
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|vamp|VAMPオブジェクト|
+|ad|VAMPAdオブジェクト|
 ***
 
-#### vampDidComplete
+#### didCompleteAd
 ~~~objc
-- (void)vampDidComplete:(NSString *)placementId adnwName:(NSString *)adnwName;
+- (void)vamp:(VAMP *)vamp didCompleteAd:(VAMPAd *)ad;
 ~~~
 インセンティブ付与が可能になると通知されます。  
 ※ユーザが途中で再生をスキップしたり、動画視聴をキャンセルすると発生しません。  
 アドネットワークによって発生タイミングが異なります。  
 通常は動画再生が完了したタイミングで発生しますが、  
 UnityAds、Vungleのみエンドカードを閉じたタイミングで発生します。  
+※ added on v3.2.0
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|vamp|VAMPオブジェクト|
+|ad|VAMPAdオブジェクト|
 ***
 
-#### vampDidClose(deprecated)
+#### didCloseAd
 ~~~objc
-- (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName
+- (void)vamp:(VAMP *)vamp didCloseAd:(VAMPAd *)ad adClicked:(BOOL)adClicked;
 ~~~
 広告（動画プレーヤー、エンドカード）が閉じられたタイミングで通知されます。  
-※ユーザキャンセルなども含むので、インセンティブ付与は[vampDidComplete](#vampdidcomplete)で判定すること  
+※ユーザキャンセルなども含むので、インセンティブ付与は[didCompleteAd](#didcompletead)で判定すること  
+※ added on v3.2.0
 
-※ v3.1.6からは非推奨です。
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
-***
-
-#### vampDidClose
-~~~objc
-- (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName adClicked:(BOOL)adClicked;
-~~~
-広告（動画プレーヤー、エンドカード）が閉じられたタイミングで通知されます。  
-※ユーザキャンセルなども含むので、インセンティブ付与は[vampDidComplete](#vampdidcomplete)で判定すること  
-
-※ added on v3.1.6
-
-##### パラメーター
-|名前|内容|
-|---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|vamp|VAMPオブジェクト|
+|ad|VAMPAdオブジェクト|
 |adClicked|広告がクリックされたかどうか(発生条件はアドネットワークにより異なります)|
 ***
 
 #### didFailToLoadWithError
 ~~~objc
-- (void)vamp:(VAMP *)vamp didFailToLoadWithError:(VAMPError *)error withPlacementId:(nullable NSString *)placementId;
+- (void)vamp:(VAMP *)vamp didFailToLoadWithError:(VAMPError *)error withAd:(VAMPAd *)ad;
 ~~~
 広告の取得に失敗すると通知されます。  
 広告取得時のタイムアウトや、全てのアドネットワークの在庫がない(フリクエンシーキャップ含む)場合など。  
 EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生します。2018-05-23現在 ※本仕様は変更する可能性があります。  
+※VAMPAdオブジェクトからアドネットワーク名を取得することはできません。
 
 ##### パラメーター
 |名前|内容|
 |---|---|
+|vamp|VAMPオブジェクト|
 |error|[VAMPError](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Errors)|
-|placementId|広告枠ID|
+|ad|VAMPAdオブジェクト|
 ***
+
 #### didFailToShowWithError
 ~~~objc
-- (void)vamp:(VAMP *)vamp didFailToShowWithError:(VAMPError *)error withPlacementId:(NSString *)placementId;
+- (void)vamp:(VAMP *)vamp didFailToShowWithError:(VAMPError *)error withAd:(VAMPAd *)ad;
 ~~~
 広告の表示に失敗すると通知されます。
 
 ##### パラメーター
 |名前|内容|
 |---|---|
+|vamp|VAMPオブジェクト|
 |error|[VAMPError](https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Errors)|
-|placementId|広告枠ID|
+|ad|VAMPAdオブジェクト|
 
 ***
 
-#### vampDidExpired
+#### didExpireWithPlacementId
 ~~~objc
-- (void)vampDidExpired:(NSString *)placementId;
+- (void)vamp:(VAMP *)vamp didExpireWithPlacementId:(NSString *)placementId;
 ~~~
 [load](#load)完了から１時間以上経過するとRTB案件が無効になる関係から、再度[load](#load)を実行してもらうために通知されます。  
 通知を受け取ってからisReadyを実行するとfalseが返却されます。  
@@ -664,38 +639,35 @@ EU圏からのアクセスの場合（VAMPErrorCodeNoAdnetwork）が発生しま
 ##### パラメーター
 |名前|内容|
 |---|---|
+|vamp|VAMPオブジェクト|
 |placementId|広告枠ID|
 ***
 
-#### vampLoadStart
+#### loadStartAd
 ~~~objc
-- (void)vampLoadStart:(NSString *)placementId adnwName:(NSString *)adnwName;
+- (void)vamp:(VAMP *)vamp loadStartAd:(VAMPAd *)ad;
 ~~~
 アドネットワークごとの広告取得が開始されたときに通知されます。
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
-|adnwName|アドネットワーク名|
+|vamp|VAMPオブジェクト|
+|ad|VAMPAdオブジェクト|
 ***
 
 #### vampLoadResult
 ~~~objc
-- (void)vampLoadResult:(NSString *)placementId success:(BOOL)success
-adnwName:(NSString *)adnwName message:(NSString *)message;
+- (void)vamp:(VAMP *)vamp loadResultAd:(VAMPAd *)ad success:(BOOL)success message:(nullable NSString *)message;
 ~~~
 アドネットワークごとの広告取得結果を通知します。  
-~~この通知をもとにshowしないようご注意ください。~~  
-~~showする判定は、[vampDidReceive](#vampdidreceive)を受け取ったタイミングで判断ください。~~  
-※v3.0以降は[vampLoadResult](#vamploadresult)のsuccessで表示判定可能です。
 
 ##### パラメーター
 |名前|内容|
 |---|---|
-|placementId|広告枠ID|
+|vamp|VAMPオブジェクト|
+|ad|VAMPAdオブジェクト|
 |success|loadに成功したかどうか|
-|adnwName|アドネットワーク名|
 |message|メッセージ|
 ***
 
@@ -838,3 +810,28 @@ IPから国を判別できなかった、リクエストがタイムアウトし
 リクエストがタイムアウトしたり、地域コードが取得できなかった場合は、空文字が返却されます。  
 
  ***
+
+## VAMPAd Class
+
+### Properties
+#### adnwName
+~~~objc
+@property (nonatomic, copy, readonly) NSString *adnwName;
+~~~
+アドネットワーク名
+
+***
+
+#### placementId
+~~~objc
+@property (nonatomic, copy, readonly) NSString *placementId;
+~~~
+広告枠ID
+***
+
+#### seqId
+~~~objc
+@property (nonatomic, copy, readonly) NSString *seqId;
+~~~
+リクエスト毎にユニークなID
+***

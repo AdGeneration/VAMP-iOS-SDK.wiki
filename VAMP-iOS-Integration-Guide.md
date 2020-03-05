@@ -27,12 +27,12 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 	* AppLovinSDKResources.bundle
 * AdMob
 	* GoogleMobileAds.framework
-  * GoogleAppMeasurement.framework
-  * GoogleUtilities.framework
-  * nanopb.framework
+    * GoogleAppMeasurement.framework
+    * GoogleUtilities.framework
+    * nanopb.framework
 * Facebook Audience Network
 	* FBAudienceNetwork.framework
-  * FBSDKCoreKit.framework
+    * FBSDKCoreKit.framework
 * maio
 	* Maio.framework
 * nend
@@ -41,16 +41,11 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 	* Tapjoy.embeddedframework
 * UnityAds
 	* UnityAds.framework
-* Vungle
-	* VungleSDK.framework
-* Mintegral
-  * MTGSDK.framework
-  * MTGSDKReward.framework
-* MoPub
-  * MoPubSDKFramework.framework
 * TikTok Audience Network
-  * BUAdSDK.framework
-  * BUAdSDK.bundle
+    * BUAdSDK.framework
+    * BUAdSDK.bundle
+* FIVE
+    * FiveAd.framework
 
 ### ~~2-1. RTB配信Player~~
 ~~* ADGPlayer~~
@@ -71,7 +66,6 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 * AdSupport.framework
 * AVFoundation.framework
-* CoreLocation.framework
 * CoreMedia.framework
 * CoreTelephony.framework
 * MediaPlayer.framework
@@ -102,6 +96,19 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 #### FBAudienceNetwork.framework
 ※ FBAudienceNetwork.framework(v5.0.0以降)では以下のframeworkを追加しないとクラッシュします
 - CoreFoundation.framework(Optional)
+
+#### FBSDKCoreKit.framework
+- Accelerate.framework
+- Accounts.framework
+- CoreLocation.framework
+- Social.framework
+- Security.framework
+- QuartzCore.framework
+- CoreGraphics.framework
+- UIKit.framework
+- Foundation.framework
+- AudioToolbox.framework
+
 #### Maio.framework
 
 なし
@@ -149,56 +156,6 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 なし
 
-#### VungleSDK.framework
-- CoreFoundation.framework
-- AdSupport.framework
-- Support.framework
-- AudioToolbox.framework
-- AVFoundation.framework
-- CFNetwork.framework
-- CoreGraphics.framework
-- CoreMedia.framework
-- Foundation.framework
-- libz.dylib or libz.tbd
-- MediaPlayer.framework
-- QuartzCore.framework
-- StoreKit.framework
-- SystemConfiguration.framework
-- UIKit.framework
-- WebKit.framework
-- Foundation.framework
-
-#### MTGSDK.framework
-- CoreGraphics.framework
-- Foundation.framework
-- UIKit.framework
-- libsqlite3.tbd or libsqlite3.dylib
-- libz.tbd or libz.dylib
-- AdSupport.framework
-- StoreKit.framewrok
-- QuartzCore.framework
-- CoreTelephony.framework
-- MobileCoreServices.framework
-- AVFoundation.framework
-- WebKit.framework
-
-#### MoPub.framework
-- AdSupport.framework
-- AVFoundation.framework
-- CoreGraphics.framework
-- CoreLocation.framework
-- CoreMedia.framework
-- CoreTelephony.framework
-- Foundation.framework
-- MediaPlayer.framework
-- MessageUI.framework
-- QuartzCore.framework
-- SafariServices.framework
-- StoreKit.framework
-- SystemConfiguration.framework
-- UIKit.framework
-- WebKit.framework
-
 #### BUAdSDK.framework
 - StoreKit.framework
 - MobileCoreServices.framework
@@ -219,6 +176,15 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - Detailed Steps:
 - Add the imageio. framework if the above dependency library is still reporting errors.
 
+#### FiveAd.framework
+- AdSupport.framework
+- AVFoundation.framework
+- CoreMedia.framework
+- CoreTelephony.framework
+- SystemConfiguration.framework
+- AudioToolbox.framework
+- WebKit.framework
+- StoreKit.framework
 #### Build Settingsの修正
 
 Build SettingsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
@@ -272,7 +238,7 @@ class VideoSingleViewController:UIViewController, VAMPDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.adReward = VAMP()       
+        self.adReward = VAMP()
         self.adReward.setPlacementId(self.pubId)
         self.adReward.delegate = self
     }
@@ -368,19 +334,21 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 #### 広告表示準備完了
 
 ```objc
-- (void)vampDidReceive:(NSString *)placementId adnwName:(NSString *)adnwName;
+- (void)vamp:(VAMP *)vamp didReceiveAd:(VAMPAd *)ad;
 ```
 広告のロードが成功したタイミングで呼び出されます。  
-※v3.1.6からvampDidReceiveは非推奨です。  
+※v3.1.6からdidReceiveAdは非推奨です。  
 
 #### 失敗
 vampDidFailはv3.0.0からdeprecated
 ```objc
 // 全アドネットワークにおいて広告が取得できなかったときに通知  
-- (void)vamp:(VAMP *)vamp didFailToLoadWithError:(VAMPError *)error withPlacementId:(NSString *)placementId  
+- (void)vamp:(VAMP *)vamp didFailToLoadWithError:(VAMPError *)error withAd:(VAMPAd *)ad;
+  
 
 // 広告の表示に失敗したときに通知  
-- (void)vamp:(VAMP *)vamp didFailToShowWithError:(VAMPError *)error withPlacementId:(NSString *)placementId
+- (void)vamp:(VAMP *)vamp didFailToShowWithError:(VAMPError *)error withAd:(VAMPAd *)ad;
+
 ```
 
 失敗した際に呼び出されます。
@@ -401,14 +369,14 @@ vampDidFailはv3.0.0からdeprecated
 #### 広告を閉じる
 
 ```objc
-- (void)vampDidClose:(NSString *)placementId adnwName:(NSString *)adnwName adClicked:(BOOL)adClicked;
+- (void)vamp:(VAMP *)vamp didCloseAd:(VAMPAd *)ad adClicked:(BOOL)adClicked;
 ```
 広告を閉じたタイミングで呼び出されます。
 
 #### インセンティブ付与通知
 
 ```objc
-- (void)vampDidComplete:(NSString *)placementId adnwName:(NSString *)adnwName;
+- (void)vamp:(VAMP *)vamp didCompleteAd:(VAMPAd *)ad;
 ```
 
 動画再生完了時、または広告が閉じられた際にインセンティブ付与が可能な状態であれば呼び出されます。  
@@ -417,7 +385,7 @@ vampDidFailはv3.0.0からdeprecated
 #### アドネットワーク毎の広告取得 開始
 
 ```objc
-- (void)vampLoadStart:(NSString *)placementId adnwName:(NSString *)adnwName;
+- (void)vamp:(VAMP *)vamp loadStartAd:(VAMPAd *)ad;
 ```
 
 アドネットワーク毎の広告取得が開始されたときに通知します。
@@ -426,8 +394,7 @@ vampDidFailはv3.0.0からdeprecated
 #### アドネットワーク毎の広告取得 結果
 
 ```objc
-- (void)vampLoadResult:(NSString *)placementId success:(BOOL)success
-adnwName:(NSString *)adnwName message:(NSString *)message;
+- (void)vamp:(VAMP *)vamp loadResultAd:(VAMPAd *)ad success:(BOOL)success message:(nullable NSString *)message;
 ```
 
 アドネットワーク毎の広告取得結果を、success,failedのどちらの場合でも通知します。  
@@ -438,10 +405,10 @@ vampDidFailedToLoadのNO_ADSTOCKが通知されるため、ここで処理を止
 
 #### 期限切れ
 ```objc
-- (void)vampDidExpired:(NSString *)placementId;
+- (void)vamp:(VAMP *)vamp didExpireWithPlacementId:(NSString *)placementId;
 ```
 
-vampDidReceiveを受けてからの有効期限（55分）が切れた際に通知されます。  
+didReceiveAdを受けてからの有効期限（55分）が切れた際に通知されます。  
 広告を表示するためには、再度ロードを行う必要があります。
 
 ### 6. テストモード
