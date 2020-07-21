@@ -1,17 +1,76 @@
+
+<!-- TOC -->
+
+- [Integration Guide](#integration-guide)
+    - [SDKの動作確認環境](#sdkの動作確認環境)
+- [SDKインストール手順](#sdkインストール手順)
+  - [1. 動画リワード用SDKのインストール](#1-動画リワード用sdkのインストール)
+  - [2. 接続先アドネットワークSDKのインストール](#2-接続先アドネットワークsdkのインストール)
+  - [3. その他frameworkの追加](#3-その他frameworkの追加)
+    - [VAMP.framework](#vampframework)
+    - [AppLovinSDK.framework](#applovinsdkframework)
+    - [FBAudienceNetwork.framework](#fbaudiencenetworkframework)
+    - [FBSDKCoreKit.framework](#fbsdkcorekitframework)
+    - [Maio.framework](#maioframework)
+    - [NendAd.framework](#nendadframework)
+    - [Tapjoy.framework](#tapjoyframework)
+    - [UnityAds.framework](#unityadsframework)
+    - [BUAdSDK.framework](#buadsdkframework)
+    - [FiveAd.framework](#fiveadframework)
+    - [Build Settingsの修正](#build-settingsの修正)
+    - [AdMobの設定](#admobの設定)
+    - [TikTok Audience Networkの設定](#tiktok-audience-networkの設定)
+  - [Swiftでの実装](#swiftでの実装)
+  - [4-1. 広告表示の実装](#4-1-広告表示の実装)
+  - [5-1. 実装方法](#5-1-実装方法)
+    - [初期設定](#初期設定)
+    - [広告の読み込み](#広告の読み込み)
+    - [表示（再生）](#表示再生)
+      - [広告枠ID](#広告枠id)
+  - [Objective-Cでの実装](#objective-cでの実装)
+  - [4-2. 広告表示の実装](#4-2-広告表示の実装)
+  - [5-2. 実装方法](#5-2-実装方法)
+    - [初期設定](#初期設定-1)
+    - [広告の読み込み](#広告の読み込み-1)
+    - [表示（再生）](#表示再生-1)
+      - [広告枠ID](#広告枠id-1)
+  - [デリゲート](#デリゲート)
+    - [広告表示準備完了](#広告表示準備完了)
+    - [失敗](#失敗)
+    - [広告を閉じる](#広告を閉じる)
+    - [インセンティブ付与通知](#インセンティブ付与通知)
+    - [アドネットワーク毎の広告取得 開始](#アドネットワーク毎の広告取得-開始)
+    - [アドネットワーク毎の広告取得 結果](#アドネットワーク毎の広告取得-結果)
+    - [期限切れ](#期限切れ)
+  - [6. テストモード](#6-テストモード)
+    - [Objective-C](#objective-c)
+    - [Swift](#swift)
+  - [7. デバッグモード](#7-デバッグモード)
+    - [Objective-C](#objective-c-1)
+    - [Swift](#swift-1)
+  - [8. 注意事項](#8-注意事項)
+  - [9. FAQ](#9-faq)
+
+<!-- /TOC -->
+<a id="markdown-integration-guide" name="integration-guide"></a>
+## Integration Guide
 * [最新ReleaseNote](https://github.com/AdGeneration/VAMP-iOS-SDK/releases)
 * 対象OSバージョン：iOS 9.0以降
 * 対象Xcodeバージョン：Xcode 9.2以降
 
-#### 動作確認環境
+<a id="markdown-sdkの動作確認環境" name="sdkの動作確認環境"></a>
+#### SDKの動作確認環境
 
 |             |ver.          |
 |:-----------:|:------------:|
-|Xcode        |11.2.1   |
+|Xcode        |11.5   |
 
+<a id="markdown-sdkインストール手順" name="sdkインストール手順"></a>
 ## SDKインストール手順
 
 開発環境としてXcodeを利用し、iOSアプリケーション開発に必要な環境がインストールされていることを前提としています。
 
+<a id="markdown-1-動画リワード用sdkのインストール" name="1-動画リワード用sdkのインストール"></a>
 ### 1. 動画リワード用SDKのインストール
 SDKを以下よりダウンロードしてください。  
 https://github.com/AdGeneration/VAMP-iOS-SDK/releases
@@ -21,6 +80,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 ダウンロードしたVAMP.embeddedframeworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。  
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。  
 
+<a id="markdown-2-接続先アドネットワークsdkのインストール" name="2-接続先アドネットワークsdkのインストール"></a>
 ### 2. 接続先アドネットワークSDKのインストール
 * AppLovin
 	* AppLovinSDK.framework
@@ -28,11 +88,12 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 * AdMob
 	* GoogleMobileAds.framework
     * GoogleAppMeasurement.framework
-    * GoogleUtilities.framework
-    * nanopb.framework
+    * GoogleUtilities.xcframework
+    * nanopb.xcframework
+    * PromisesObjC.xcframework
 * Facebook Audience Network
 	* FBAudienceNetwork.framework
-    * FBSDKCoreKit.framework
+  * FBSDKCoreKit.framework
 * maio
 	* Maio.framework
 * nend
@@ -42,18 +103,13 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 * UnityAds
 	* UnityAds.framework
 * TikTok Audience Network
-    * BUAdSDK.framework
-    * BUAdSDK.bundle
+  * BUAdSDK.framework
+  * BUFoundation.framework
+  * BUAdSDK.bundle
 * FIVE
-    * FiveAd.framework
+  * FiveAd.framework
 
-### ~~2-1. RTB配信Player~~
-~~* ADGPlayer~~
-	~~* ADGPlayer.framework~~
-
-~~※ADGPlayerはVAMP SDK v1.0.3から追加されました。RTB配信のために必要となります。~~
-※ADGPlayerはVAMP SDK v2.0.0からVAMP SDKにソースコードがマージされたので不要となります。
-
+<a id="markdown-3-その他frameworkの追加" name="3-その他frameworkの追加"></a>
 ### 3. その他frameworkの追加
 
 Xcodeのプロジェクトナビゲータからプロジェクトファイルを選択し、<br>
@@ -62,6 +118,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 "（Optional）"と記載しているものは、StatusをOptionalにしてください。
 
+<a id="markdown-vampframework" name="vampframework"></a>
 #### VAMP.framework
 
 * AdSupport.framework
@@ -77,6 +134,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 上記frameworkに加え、以下の各接続先アドネットワークに必要なframeworkを追加してください。
 
+<a id="markdown-applovinsdkframework" name="applovinsdkframework"></a>
 #### AppLovinSDK.framework
 
 - AdSupport.framework
@@ -93,10 +151,12 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - WebKit.framework
 - libz.tbd
 
+<a id="markdown-fbaudiencenetworkframework" name="fbaudiencenetworkframework"></a>
 #### FBAudienceNetwork.framework
 ※ FBAudienceNetwork.framework(v5.0.0以降)では以下のframeworkを追加しないとクラッシュします
 - CoreFoundation.framework(Optional)
 
+<a id="markdown-fbsdkcorekitframework" name="fbsdkcorekitframework"></a>
 #### FBSDKCoreKit.framework
 - Accelerate.framework
 - Accounts.framework
@@ -109,12 +169,13 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - Foundation.framework
 - AudioToolbox.framework
 
+<a id="markdown-maioframework" name="maioframework"></a>
 #### Maio.framework
 
 なし
 
+<a id="markdown-nendadframework" name="nendadframework"></a>
 #### NendAd.framework
-
 - AdSupport.framework
 - Security.framework
 - ImageIO.framework
@@ -122,10 +183,13 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - CoreMedia.framework
 - SystemConfiguration.framework
 - WebKit.framework
+- AVKit.framework
+- libxml2.tbd
 - CoreLocation.framework(Optional)
 - CoreMotion.framework(Optional)
 - CoreTelephony.framework(Optional)
 
+<a id="markdown-tapjoyframework" name="tapjoyframework"></a>
 #### Tapjoy.framework
 
 - AdSupport.framework
@@ -152,10 +216,12 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - UIKit.framework
 - WebKit.framework
 
+<a id="markdown-unityadsframework" name="unityadsframework"></a>
 #### UnityAds.framework
 
 なし
 
+<a id="markdown-buadsdkframework" name="buadsdkframework"></a>
 #### BUAdSDK.framework
 - StoreKit.framework
 - MobileCoreServices.framework
@@ -176,6 +242,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - Detailed Steps:
 - Add the imageio. framework if the above dependency library is still reporting errors.
 
+<a id="markdown-fiveadframework" name="fiveadframework"></a>
 #### FiveAd.framework
 - AdSupport.framework
 - AVFoundation.framework
@@ -185,10 +252,12 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - AudioToolbox.framework
 - WebKit.framework
 - StoreKit.framework
+<a id="markdown-build-settingsの修正" name="build-settingsの修正"></a>
 #### Build Settingsの修正
 
 Build SettingsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
 
+<a id="markdown-admobの設定" name="admobの設定"></a>
 #### AdMobの設定
 AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があります。  
 ```xml
@@ -199,6 +268,7 @@ AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があり�
 もし追加していない場合は以下のメッセージがログに出力され、クラッシュします。  
 "The Google Mobile Ads SDK was initialized incorrectly."
 
+<a id="markdown-tiktok-audience-networkの設定" name="tiktok-audience-networkの設定"></a>
 #### TikTok Audience Networkの設定
 プロジェクトplistファイルでApp Transport Security Settingsを追加するには、まず左側の展開矢印をクリックし、さらに右側のプラスマークをクリックすると、自動的にAllow Arbitrary Loadsオプションが追加され、値がYESに変更されます。  
 TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、広告主のクリエイティブが非HTTPSの場合もあります。
@@ -211,6 +281,7 @@ TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、�
 </dict>
 ```
 
+<a id="markdown-swiftでの実装" name="swiftでの実装"></a>
 ### Swiftでの実装
 
 プロジェクト直下に、以下の一行を追記したhファイルを作成します（例ではHeader.h）。
@@ -219,6 +290,7 @@ TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、�
 
 Build Settingsの「SwiftCompiler-Code Generation」内の「Objective-C Bridging Header」にHeader.hを設定します。
 
+<a id="markdown-4-1-広告表示の実装" name="4-1-広告表示の実装"></a>
 ### 4-1. 広告表示の実装
 
 VAMP.frameworkをインポートして、VAMPデリゲートをセットしてください。
@@ -229,9 +301,11 @@ import VAMP
 class VideoSingleViewController:UIViewController, VAMPDelegate {
 ```
 
+<a id="markdown-5-1-実装方法" name="5-1-実装方法"></a>
 ### 5-1. 実装方法
 
 
+<a id="markdown-初期設定" name="初期設定"></a>
 #### 初期設定
 ```swift
     let pubId:String! = "*****" // 広告枠IDを設定してください
@@ -246,6 +320,7 @@ class VideoSingleViewController:UIViewController, VAMPDelegate {
 
 AdGeneration管理画面で発行された広告枠IDを*****に設定します。
 
+<a id="markdown-広告の読み込み" name="広告の読み込み"></a>
 #### 広告の読み込み
 
 ```swift
@@ -254,12 +329,14 @@ AdGeneration管理画面で発行された広告枠IDを*****に設定します�
 
 広告の読み込み完了時にはvampDidReceiveが通知されます。
 
+<a id="markdown-表示再生" name="表示再生"></a>
 #### 表示（再生）
 
 ```swift
     self.adReward.show(from: self)
 ```
 
+<a id="markdown-広告枠id" name="広告枠id"></a>
 ##### 広告枠ID
 
 ```swift
@@ -272,7 +349,9 @@ AdGenerationの管理画面から取得してください。
 
 https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 
+<a id="markdown-objective-cでの実装" name="objective-cでの実装"></a>
 ### Objective-Cでの実装
+<a id="markdown-4-2-広告表示の実装" name="4-2-広告表示の実装"></a>
 ### 4-2. 広告表示の実装
 
 VAMP.frameworkをインポートして、VAMPデリゲートをセットしてください。
@@ -284,9 +363,11 @@ VAMP.frameworkをインポートして、VAMPデリゲートをセットして�
 
 ```
 
+<a id="markdown-5-2-実装方法" name="5-2-実装方法"></a>
 ### 5-2. 実装方法
 
 
+<a id="markdown-初期設定-1" name="初期設定-1"></a>
 #### 初期設定
 ```objc
   static NSString * const pubId = @"*****"; // 広告枠IDを設定してください
@@ -302,6 +383,7 @@ VAMP.frameworkをインポートして、VAMPデリゲートをセットして�
 
 AdGeneration管理画面で発行された広告枠IDを*****に設定します。
 
+<a id="markdown-広告の読み込み-1" name="広告の読み込み-1"></a>
 #### 広告の読み込み
 
 ```objc
@@ -310,12 +392,14 @@ AdGeneration管理画面で発行された広告枠IDを*****に設定します�
 
 広告の読み込み完了時にはvampDidReceiveが通知されます。
 
+<a id="markdown-表示再生-1" name="表示再生-1"></a>
 #### 表示（再生）
 
 ```objc
     [self.adReward showFromViewController:self];
 ```
 
+<a id="markdown-広告枠id-1" name="広告枠id-1"></a>
 ##### 広告枠ID
 
 ```objc
@@ -329,8 +413,10 @@ AdGenerationの管理画面から取得してください。
 https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 
 
+<a id="markdown-デリゲート" name="デリゲート"></a>
 ### デリゲート
 
+<a id="markdown-広告表示準備完了" name="広告表示準備完了"></a>
 #### 広告表示準備完了
 
 ```objc
@@ -339,6 +425,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 広告のロードが成功したタイミングで呼び出されます。  
 ※v3.1.6からdidReceiveAdは非推奨です。  
 
+<a id="markdown-失敗" name="失敗"></a>
 #### 失敗
 vampDidFailはv3.0.0からdeprecated
 ```objc
@@ -366,6 +453,7 @@ vampDidFailはv3.0.0からdeprecated
 - VAMPErrorCodeInvalidParameter:パラメーターが不正
 - VAMPErrorCodeFrequencyCapped:キャップにかかっている
 
+<a id="markdown-広告を閉じる" name="広告を閉じる"></a>
 #### 広告を閉じる
 
 ```objc
@@ -373,6 +461,7 @@ vampDidFailはv3.0.0からdeprecated
 ```
 広告を閉じたタイミングで呼び出されます。
 
+<a id="markdown-インセンティブ付与通知" name="インセンティブ付与通知"></a>
 #### インセンティブ付与通知
 
 ```objc
@@ -382,6 +471,7 @@ vampDidFailはv3.0.0からdeprecated
 動画再生完了時、または広告が閉じられた際にインセンティブ付与が可能な状態であれば呼び出されます。  
 動画の再生を途中でキャンセルした場合は、本デリゲートは呼び出されません。
 
+<a id="markdown-アドネットワーク毎の広告取得-開始" name="アドネットワーク毎の広告取得-開始"></a>
 #### アドネットワーク毎の広告取得 開始
 
 ```objc
@@ -391,6 +481,7 @@ vampDidFailはv3.0.0からdeprecated
 アドネットワーク毎の広告取得が開始されたときに通知します。
 
 
+<a id="markdown-アドネットワーク毎の広告取得-結果" name="アドネットワーク毎の広告取得-結果"></a>
 #### アドネットワーク毎の広告取得 結果
 
 ```objc
@@ -403,6 +494,7 @@ vampDidFailはv3.0.0からdeprecated
 vampDidFailedToLoadのNO_ADSTOCKが通知されるため、ここで処理を止めないでください。  
 ~~この通知をもとにshowしないようご注意ください。showする判定は、onReceiveを受け取ったタイミングで判断ください。~~
 
+<a id="markdown-期限切れ" name="期限切れ"></a>
 #### 期限切れ
 ```objc
 - (void)vamp:(VAMP *)vamp didExpireWithPlacementId:(NSString *)placementId;
@@ -411,36 +503,43 @@ vampDidFailedToLoadのNO_ADSTOCKが通知されるため、ここで処理を止
 didReceiveAdを受けてからの有効期限（55分）が切れた際に通知されます。  
 広告を表示するためには、再度ロードを行う必要があります。
 
+<a id="markdown-6-テストモード" name="6-テストモード"></a>
 ### 6. テストモード
 
 テストモードをONにすることで、テスト広告による表示確認が可能です。  
 （アプリをリリースするときは必ず本コードは削除してください）
 
+<a id="markdown-objective-c" name="objective-c"></a>
 #### Objective-C
 ```objc
 [VAMP setTestMode:YES];
 ```
 
+<a id="markdown-swift" name="swift"></a>
 #### Swift
 ```swift
 VAMP.setTestMode(true);
 ```
 
+<a id="markdown-7-デバッグモード" name="7-デバッグモード"></a>
 ### 7. デバッグモード
 
 デバッグモードをONにすることで、詳細なログが出力されます。  
 （アプリをリリースするときは必ず本コードは削除してください）
 
+<a id="markdown-objective-c-1" name="objective-c-1"></a>
 #### Objective-C
 ```objc
 [VAMP setDebugMode:YES];
 ```
 
+<a id="markdown-swift-1" name="swift-1"></a>
 #### Swift
 ```swift
 VAMP.setDebugMode(true)
 ```
 
+<a id="markdown-8-注意事項" name="8-注意事項"></a>
 ### 8. 注意事項
 
 - 通信状況や動画広告によってはロードに時間がかかる場合があります。特に各アドネットワークの初回のロードは時間がかかる傾向にありますのでご注意ください。
@@ -453,6 +552,7 @@ VAMP.setDebugMode(true)
 </array>
 ```
 
+<a id="markdown-9-faq" name="9-faq"></a>
 ### 9. FAQ
 その他不明点や、各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
 https://ad-generation.jp/support/help/faqs/rewardedvideoad

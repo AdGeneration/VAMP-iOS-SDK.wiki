@@ -1,4 +1,4 @@
-Version： v3.2.0
+Version： v3.2.7
 
 対応OS： 9.0以降
 ## API Reference
