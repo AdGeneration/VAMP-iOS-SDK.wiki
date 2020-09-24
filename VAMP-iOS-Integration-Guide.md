@@ -19,20 +19,20 @@
     - [FiveAd.framework](#fiveadframework)
     - [Build Settingsの修正](#build-settingsの修正)
     - [AdMobの設定](#admobの設定)
-    - [TikTok Audience Networkの設定](#tiktok-audience-networkの設定)
+    - [Pangle(TikTok Audience Network)の設定](#pangletiktok-audience-networkの設定)
   - [Swiftでの実装](#swiftでの実装)
-  - [4-1. 広告表示の実装](#4-1-広告表示の実装)
-  - [5-1. 実装方法](#5-1-実装方法)
-    - [初期設定](#初期設定)
-    - [広告の読み込み](#広告の読み込み)
-    - [表示（再生）](#表示再生)
+    - [4-1. 広告表示の実装](#4-1-広告表示の実装)
+    - [5-1. 実装方法](#5-1-実装方法)
+      - [初期設定](#初期設定)
+      - [広告の読み込み](#広告の読み込み)
+      - [表示（再生）](#表示再生)
       - [広告枠ID](#広告枠id)
   - [Objective-Cでの実装](#objective-cでの実装)
-  - [4-2. 広告表示の実装](#4-2-広告表示の実装)
-  - [5-2. 実装方法](#5-2-実装方法)
-    - [初期設定](#初期設定-1)
-    - [広告の読み込み](#広告の読み込み-1)
-    - [表示（再生）](#表示再生-1)
+    - [4-2. 広告表示の実装](#4-2-広告表示の実装)
+    - [5-2. 実装方法](#5-2-実装方法)
+      - [初期設定](#初期設定-1)
+      - [広告の読み込み](#広告の読み込み-1)
+      - [表示（再生）](#表示再生-1)
       - [広告枠ID](#広告枠id-1)
   - [デリゲート](#デリゲート)
     - [広告表示準備完了](#広告表示準備完了)
@@ -73,12 +73,15 @@
 <a id="markdown-1-動画リワード用sdkのインストール" name="1-動画リワード用sdkのインストール"></a>
 ### 1. 動画リワード用SDKのインストール
 SDKを以下よりダウンロードしてください。  
-https://github.com/AdGeneration/VAMP-iOS-SDK/releases
+https://github.com/AdGeneration/VAMP-iOS-SDK/releases  
 
-※**アドネットワーク各社のSDK**も併せてダウンロードしてください。
+※**アドネットワーク各社のSDK**も併せてダウンロードしてください。  
+※AdMobを使用される場合は`VAMP_iOS_v[VERSION].zip`、使用されない場合は`VAMP_iOS_v[VERSION]_no_admob.zip`をご使用ください。
 
 ダウンロードしたVAMP.embeddedframeworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。  
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。  
+
+<a href="images/man_copy_items_if_needed.png" target="ios_man"><kbd><img src="images/man_copy_items_if_needed.png" width="600" alt="SDKのインポート"></kbd></a>
 
 <a id="markdown-2-接続先アドネットワークsdkのインストール" name="2-接続先アドネットワークsdkのインストール"></a>
 ### 2. 接続先アドネットワークSDKのインストール
@@ -87,10 +90,11 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 	* AppLovinSDKResources.bundle
 * AdMob
 	* GoogleMobileAds.framework
-    * GoogleAppMeasurement.framework
-    * GoogleUtilities.xcframework
-    * nanopb.xcframework
-    * PromisesObjC.xcframework
+  * GoogleAppMeasurement.framework
+  * GoogleUtilities.xcframework
+  * nanopb.xcframework
+  * PromisesObjC.xcframework
+  * UserMessagingPlatform.framework
 * Facebook Audience Network
 	* FBAudienceNetwork.framework
   * FBSDKCoreKit.framework
@@ -102,11 +106,11 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/releases
 	* Tapjoy.embeddedframework
 * UnityAds
 	* UnityAds.framework
-* TikTok Audience Network
+* Pangle (TikTok Audience Network)
   * BUAdSDK.framework
   * BUFoundation.framework
   * BUAdSDK.bundle
-* FIVE
+* LINEAds (FIVE)
   * FiveAd.framework
 
 <a id="markdown-3-その他frameworkの追加" name="3-その他frameworkの追加"></a>
@@ -239,6 +243,8 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - libc++.tbd
 - libz.tbd
 - libsqlite3.tbd
+- libbz2.tbd
+- libxml2.tbd
 - Detailed Steps:
 - Add the imageio. framework if the above dependency library is still reporting errors.
 
@@ -257,6 +263,8 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 Build SettingsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
 
+<a href="images/man_objective_c_bridging_header.png" target="ios_man"><kbd><img src="images/man_objective_c_bridging_header.png" width="600" alt="Other Linker Flagsの設定"></kbd></a>
+
 <a id="markdown-admobの設定" name="admobの設定"></a>
 #### AdMobの設定
 AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があります。  
@@ -264,14 +272,19 @@ AdMob v7.42.0からはAdMobのapp IDをInfo.plistに追加する必要があり�
 <key>GADApplicationIdentifier</key>
 <string>ca-app-pub-3940256099942544~1458002511</string>
 ```
+
+<a href="images/man_admob_info_plist.png" target="ios_man"><kbd><img src="images/man_admob_info_plist.png" width="600" alt="AdMobのAppIDの設定"></kbd></a>
+
 ※上記のIDはTest IDなので実際のapp IDを使用してください。
 もし追加していない場合は以下のメッセージがログに出力され、クラッシュします。  
-"The Google Mobile Ads SDK was initialized incorrectly."
+"The Google Mobile Ads SDK was initialized incorrectly."  
 
-<a id="markdown-tiktok-audience-networkの設定" name="tiktok-audience-networkの設定"></a>
-#### TikTok Audience Networkの設定
+※使用されない場合は`VAMP_iOS_v[VERSION]_no_admob.zip`をご使用ください。
+
+<a id="markdown-pangletiktok-audience-networkの設定" name="pangletiktok-audience-networkの設定"></a>
+#### Pangle(TikTok Audience Network)の設定
 プロジェクトplistファイルでApp Transport Security Settingsを追加するには、まず左側の展開矢印をクリックし、さらに右側のプラスマークをクリックすると、自動的にAllow Arbitrary Loadsオプションが追加され、値がYESに変更されます。  
-TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、広告主のクリエイティブが非HTTPSの場合もあります。
+Pangle SDK APIは全HTTPSをサポートしていますが、広告主のクリエイティブが非HTTPSの場合もあります。
 
 ```xml
 <key>NSAppTransportSecurity</key>
@@ -290,8 +303,10 @@ TikTok Audience Network SDK APIは全HTTPSをサポートしていますが、�
 
 Build Settingsの「SwiftCompiler-Code Generation」内の「Objective-C Bridging Header」にHeader.hを設定します。
 
+<a href="images/man_objective_c_bridging_header.png" target="ios_man"><kbd><img src="images/man_objective_c_bridging_header.png" width="600" alt="Objective-C Bridging Headerの設定"></kbd></a>
+
 <a id="markdown-4-1-広告表示の実装" name="4-1-広告表示の実装"></a>
-### 4-1. 広告表示の実装
+#### 4-1. 広告表示の実装
 
 VAMP.frameworkをインポートして、VAMPデリゲートをセットしてください。
 
@@ -302,11 +317,11 @@ class VideoSingleViewController:UIViewController, VAMPDelegate {
 ```
 
 <a id="markdown-5-1-実装方法" name="5-1-実装方法"></a>
-### 5-1. 実装方法
+#### 5-1. 実装方法
 
 
 <a id="markdown-初期設定" name="初期設定"></a>
-#### 初期設定
+##### 初期設定
 ```swift
     let pubId:String! = "*****" // 広告枠IDを設定してください
 
@@ -321,7 +336,7 @@ class VideoSingleViewController:UIViewController, VAMPDelegate {
 AdGeneration管理画面で発行された広告枠IDを*****に設定します。
 
 <a id="markdown-広告の読み込み" name="広告の読み込み"></a>
-#### 広告の読み込み
+##### 広告の読み込み
 
 ```swift
     self.adReward.load()
@@ -330,7 +345,7 @@ AdGeneration管理画面で発行された広告枠IDを*****に設定します�
 広告の読み込み完了時にはvampDidReceiveが通知されます。
 
 <a id="markdown-表示再生" name="表示再生"></a>
-#### 表示（再生）
+##### 表示（再生）
 
 ```swift
     self.adReward.show(from: self)
@@ -352,7 +367,7 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 <a id="markdown-objective-cでの実装" name="objective-cでの実装"></a>
 ### Objective-Cでの実装
 <a id="markdown-4-2-広告表示の実装" name="4-2-広告表示の実装"></a>
-### 4-2. 広告表示の実装
+#### 4-2. 広告表示の実装
 
 VAMP.frameworkをインポートして、VAMPデリゲートをセットしてください。
 
@@ -364,11 +379,11 @@ VAMP.frameworkをインポートして、VAMPデリゲートをセットして�
 ```
 
 <a id="markdown-5-2-実装方法" name="5-2-実装方法"></a>
-### 5-2. 実装方法
+#### 5-2. 実装方法
 
 
 <a id="markdown-初期設定-1" name="初期設定-1"></a>
-#### 初期設定
+##### 初期設定
 ```objc
   static NSString * const pubId = @"*****"; // 広告枠IDを設定してください
 
@@ -384,7 +399,7 @@ VAMP.frameworkをインポートして、VAMPデリゲートをセットして�
 AdGeneration管理画面で発行された広告枠IDを*****に設定します。
 
 <a id="markdown-広告の読み込み-1" name="広告の読み込み-1"></a>
-#### 広告の読み込み
+##### 広告の読み込み
 
 ```objc
     [self.adReward load];
@@ -393,7 +408,7 @@ AdGeneration管理画面で発行された広告枠IDを*****に設定します�
 広告の読み込み完了時にはvampDidReceiveが通知されます。
 
 <a id="markdown-表示再生-1" name="表示再生-1"></a>
-#### 表示（再生）
+##### 表示（再生）
 
 ```objc
     [self.adReward showFromViewController:self];
@@ -552,7 +567,16 @@ VAMP.setDebugMode(true)
 </array>
 ```
 
+- iOS14でデフォルトのブラウザAppをChromeに切り替えた際に正しく遷移できなくなるケースがあります。以下をinfo.plistに追記することで回避することができます。
+```xml
+　<key>LSApplicationQueriesSchemes</key>
+　　<array>
+　　　<string>http</string>
+　　　<string>https</string>
+　　</array>
+```
+
 <a id="markdown-9-faq" name="9-faq"></a>
 ### 9. FAQ
 その他不明点や、各アドネットワークの最新の対応OSバージョンは下記からご確認ください。  
-https://ad-generation.jp/support/help/faqs/rewardedvideoad
+https://ad-generation.jp/support/adg-help/ad-type/rewarded-video-ad

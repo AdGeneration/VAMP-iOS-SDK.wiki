@@ -1,4 +1,4 @@
-Version： v3.2.7
+Version： v3.3.0
 
 対応OS： 9.0以降
 ## API Reference
@@ -91,7 +91,7 @@ Version： v3.2.7
 収益が発生しないテスト広告が配信されるようになります。  
 ストアに申請する際は**コメントアウト**か**NO**に設定してください（デフォルトはNO）。    
 以下のアドネットワークのテストモードと連動します。  
-対象: AdMob、FAN、maio、nend、UnityAds、FIVE  
+対象: AdMob、FAN、maio、nend、UnityAds、LINEAds  
 テストモードの場合はRTB案件は配信されません。
 
 
@@ -117,7 +117,7 @@ Version： v3.2.7
 ~~~
 ログを詳細に出力するデバッグモードを設定します（デフォルトはNO）。  
 以下のアドネットワークのデバッグモードと連動します。  
-対象:RTB、AppLovin、FAN、nend、UnityAds、Tapjoy、TikTok  
+対象:RTB、AppLovin、FAN、nend、UnityAds、Tapjoy、Pangle  
 
 ##### パラメーター
 |名前|内容|
@@ -221,7 +221,7 @@ dateFromComponents:components];
 COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取り扱いについていくつかの義務が課せられています。  
 これらの対象の国のユーザが特定の年齢未満の場合にはYESを設定してください。  
 以下のアドネットワークの特定の年齢未満のユーザからのアクセスかどうかを設定する機能と連動します。  
-(AdMob、FAN、Tapjoy、AppLovin、FIVE)
+(AdMob、FAN、Tapjoy、AppLovin、LINEAds、Pangle)
 
 #### パラメーター
 |名前|内容|
@@ -245,7 +245,7 @@ COPPA、GDPRでは特定の年齢未満のユーザに対するデータの取�
 ~~~
 GDPRの対象ユーザで特定の年齢未満であるかどうかを設定します。  
 以下のアドネットワークと連動します。  
-(AdMob、AppLovin、Tapjoy、FIVE)
+(AdMob、AppLovin、Tapjoy、LINEAds)
 
 #### パラメーター
 |名前|内容|

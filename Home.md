@@ -16,5 +16,8 @@ https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-Integration-Guide
 ### API Reference
 https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS-API-Reference
 
+### iOS14
+https://github.com/AdGeneration/VAMP-iOS-SDK/wiki/VAMP-iOS14
+
 ### 動画リワードFAQ
 https://ad-generation.jp/support/adg-help/ad-type/rewarded-video-ad
