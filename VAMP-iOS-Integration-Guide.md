@@ -18,6 +18,7 @@
     - [BUAdSDK.framework](#buadsdkframework)
     - [FiveAd.framework](#fiveadframework)
     - [Build Settingsの修正](#build-settingsの修正)
+    - [info.plistの設定](#infoplistの設定)
     - [AdMobの設定](#admobの設定)
     - [Pangle(TikTok Audience Network)の設定](#pangletiktok-audience-networkの設定)
   - [Swiftでの実装](#swiftでの実装)
@@ -264,6 +265,17 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 Build SettingsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
 
 <a href="images/man_objective_c_bridging_header.png" target="ios_man"><kbd><img src="images/man_objective_c_bridging_header.png" width="600" alt="Other Linker Flagsの設定"></kbd></a>
+
+<a id="markdown-infoplistの設定" name="infoplistの設定"></a>
+#### info.plistの設定
+iOS14でデフォルトのブラウザAppをChromeに切り替えた際に正しく遷移できなくなるケースがあるため、info.plistに↓追記必須となります
+```xml
+<key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>http</string>
+        <string>https</string>
+    </array>
+```
 
 <a id="markdown-admobの設定" name="admobの設定"></a>
 #### AdMobの設定
