@@ -53,6 +53,6 @@ SKAdNetworkを有効にするには`SKAdnetworkItems`をキーにして各アド
 
 <a href="images/man_sk_adnnetwork_items_inf_info.png" target="ios_man"><kbd><img src="images/man_sk_adnnetwork_items_inf_info.png" width="600" alt="SKAdNetworkItemsの設定"></kbd></a>
 
-各社のSKAdNetworkIdentifierの一覧は[こちら](https://ad-generation.jp/support/adg-help/more/ios14)からご覧になれます。
+各社のSKAdNetworkIdentifierの一覧は[こちら](https://ad-generation.jp/support/adg-help/Implementation-guide/skadnetworkid)からご覧になれます。
 
 ※SKAdNetworkIdentifierは将来追加される可能性があります。

@@ -6,6 +6,12 @@
 - [SDKインストール手順](#sdkインストール手順)
   - [1. 動画リワード用SDKのインストール](#1-動画リワード用sdkのインストール)
   - [2. 接続先アドネットワークSDKのインストール](#2-接続先アドネットワークsdkのインストール)
+  - [2.1 手動でインストール](#21-手動でインストール)
+  - [2.2 CocoaPodsでインストール](#22-cocoapodsでインストール)
+    - [Podfileの生成](#podfileの生成)
+    - [Podfileを編集](#podfileを編集)
+    - [ライブラリのインストール](#ライブラリのインストール)
+    - [動作確認](#動作確認)
   - [3. その他frameworkの追加](#3-その他frameworkの追加)
     - [VAMP.framework](#vampframework)
     - [AppLovinSDK.framework](#applovinsdkframework)
@@ -64,7 +70,7 @@
 
 |             |ver.          |
 |:-----------:|:------------:|
-|Xcode        |11.5   |
+|Xcode        |12.0   |
 
 <a id="markdown-sdkインストール手順" name="sdkインストール手順"></a>
 ## SDKインストール手順
@@ -77,42 +83,91 @@ SDKを以下よりダウンロードしてください。
 https://github.com/AdGeneration/VAMP-iOS-SDK/releases  
 
 ※**アドネットワーク各社のSDK**も併せてダウンロードしてください。  
-※AdMobを使用される場合は`VAMP_iOS_v[VERSION].zip`、使用されない場合は`VAMP_iOS_v[VERSION]_no_admob.zip`をご使用ください。
+※`AdMob`を使用される場合は`VAMP_iOS_v[VERSION].zip`、使用されない場合は`VAMP_iOS_v[VERSION]_no_admob.zip`をご使用ください。
 
-ダウンロードしたVAMP.embeddedframeworkとアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。  
+ダウンロードした`VAMP.embeddedframework`とアドネットワーク各社のSDKをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします。  
 "Copy items if needed"にチェックがついていることを確認して、Finishを押します。  
 
 <a href="images/man_copy_items_if_needed.png" target="ios_man"><kbd><img src="images/man_copy_items_if_needed.png" width="600" alt="SDKのインポート"></kbd></a>
 
 <a id="markdown-2-接続先アドネットワークsdkのインストール" name="2-接続先アドネットワークsdkのインストール"></a>
 ### 2. 接続先アドネットワークSDKのインストール
-* AppLovin
-	* AppLovinSDK.framework
-	* AppLovinSDKResources.bundle
-* AdMob
-	* GoogleMobileAds.framework
-  * GoogleAppMeasurement.framework
-  * GoogleUtilities.xcframework
-  * nanopb.xcframework
-  * PromisesObjC.xcframework
-  * UserMessagingPlatform.framework
-* Facebook Audience Network
-	* FBAudienceNetwork.framework
-  * FBSDKCoreKit.framework
-* maio
-	* Maio.framework
-* nend
-	* NendAd.embeddedframework
-* Tapjoy
-	* Tapjoy.embeddedframework
-* UnityAds
-	* UnityAds.framework
-* Pangle (TikTok Audience Network)
-  * BUAdSDK.framework
-  * BUFoundation.framework
-  * BUAdSDK.bundle
+<a id="markdown-21-手動でインストール" name="21-手動でインストール"></a>
+### 2.1 手動でインストール
+VAMP以外に以下のアドネットワークはCocoaPodsでのインストールがサポートされていないため、手動でインストールする必要があります。
 * LINEAds (FIVE)
   * FiveAd.framework
+
+<a id="markdown-22-cocoapodsでインストール" name="22-cocoapodsでインストール"></a>
+### 2.2 CocoaPodsでインストール
+<a id="markdown-podfileの生成" name="podfileの生成"></a>
+#### Podfileの生成
+プロジェクト([プロジェクト名].xcodeproj)のあるディレクトリで以下のコマンドを実行します。
+```
+$ pod init
+```
+このコマンドでPodfileが生成されます。  
+<a id="markdown-podfileを編集" name="podfileを編集"></a>
+#### Podfileを編集
+各アドネットワークSDKのバージョンについては[リリースノート](https://github.com/AdGeneration/VAMP-iOS-SDK/releases/)をご確認ください。
+
+* AppLovin
+```
+pod 'AppLovinSDK', '[VERSION]'
+```
+
+* AdMob
+```
+pod 'Google-Mobile-Ads-SDK', '[VERSION]'
+```
+
+* Facebook Audience Network
+
+```
+pod 'FBAudienceNetwork', '[VERSION]'
+```
+
+* maio
+```
+pod 'MaioSDK', '[VERSION]'
+```
+
+* nend
+```
+pod 'NendSDK_iOS', '[VERSION]'
+```
+
+* Tapjoy
+```
+pod 'TapjoySDK', '[VERSION]'
+```
+
+* UnityAds
+```
+pod 'UnityAds', '[VERSION]'
+```
+
+* Pangle (TikTok Audience Network)
+```
+pod 'Bytedance-UnionAD', '[VERSION]'
+```
+
+<a id="markdown-ライブラリのインストール" name="ライブラリのインストール"></a>
+#### ライブラリのインストール
+  - 初回のインストール
+    ```
+    $ pod install
+    ```
+  
+  - Podsファイルの更新(ライブラリの追加、更新)
+    ```
+    $ pod update
+    ```
+    
+<a id="markdown-動作確認" name="動作確認"></a>
+#### 動作確認
+podのコマンドを実行したディレクトリ配下に[プロジェクト名].xcworkspaceというファイルが生成されます。
+[プロジェクト名].xcodeprojを開くのではなく、[プロジェクト名].xcworkspaceというファイルを開いて実行します。
 
 <a id="markdown-3-その他frameworkの追加" name="3-その他frameworkの追加"></a>
 ### 3. その他frameworkの追加
