@@ -1,3 +1,4 @@
+
 <!-- TOC -->
 
 - [Integration Guide](#integration-guide)
@@ -187,7 +188,10 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - AVFoundation.framework
 - CoreGraphics.framework
 - CoreMedia.framework
+- CoreMotion.framework
 - CoreTelephony.framework
+- Foundation.framework
+- MessageUI.framework
 - SafariServices.framework
 - StoreKit.framework
 - SystemConfiguration.framework
@@ -197,8 +201,8 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - libz.tbd
 
 #### FBAudienceNetwork.framework
-※ FBAudienceNetwork.framework(v5.0.0以降)では以下のframeworkを追加しないとクラッシュします
-- CoreFoundation.framework(Optional)
+
+なし
 
 #### FBSDKCoreKit.framework
 - Accelerate.framework
@@ -213,8 +217,16 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - AudioToolbox.framework
 
 #### Maio.framework
-
-なし
+- AdSupport.framework
+- AVFoundation.framework
+- CoreMedia.framework
+- Foundation.framework
+- MobileCoreServices.framework
+- SystemConfiguration.framework
+- StoreKit.framework
+- UIKit.framework
+- WebKit.framework
+- libz.tbd
 
 #### NendAd.framework
 - AdSupport.framework
@@ -225,27 +237,19 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - SystemConfiguration.framework
 - WebKit.framework
 - AVKit.framework
+- StoreKit.framework
 - libxml2.tbd
-- CoreLocation.framework(Optional)
-- CoreMotion.framework(Optional)
-- CoreTelephony.framework(Optional)
 
 #### Tapjoy.framework
 
 - AdSupport.framework
 - CFNetwork.framework
-- CoreData.framework
 - CoreGraphics.framework
-- CoreLocation.framework (SDK 11.9.0 以降ではオプション)
-- CoreMotion.framework
 - CoreTelephony.framework (古いバージョンのiOSと互換性が必要な場合はオプション)
 - Foundation.framework
 - ImageIO.framework (SDK 11.10 以降)
 - libc++
-- libsqlite3.0
-- libxml2
 - libz
-- MapKit.framework
 - MediaPlayer.framework
 - MobileCoreServices.framework
 - PassKit.framework(古いバージョンのiOSと互換性が必要な場合はオプション)
@@ -266,7 +270,6 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - WebKit.framework
 - MediaPlayer.framework
 - CoreMedia.framework
-- CoreLocation.framework
 - AVFoundation.framework
 - CoreTelephony.framework
 - SystemConfiguration.framework
@@ -279,11 +282,15 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - libsqlite3.tbd
 - libbz2.tbd
 - libxml2.tbd
+- libiconv.tbd
+- libc++abi.tbd (newly required from sdk v3.5.0.0)
+- Security.framework
 - Detailed Steps:
-- Add the imageio. framework if the above dependency library is still reporting errors.
+- Add the ImageIO.framework if the above dependency library is still reporting errors.
 
 #### FiveAd.xcframework
 - AdSupport.framework
+- AppTrackingTransparency.framework
 - AVFoundation.framework
 - CoreMedia.framework
 - CoreTelephony.framework
@@ -291,6 +298,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 - AudioToolbox.framework
 - WebKit.framework
 - StoreKit.framework
+
 #### Build Settingsの修正
 
 Build SettingsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
