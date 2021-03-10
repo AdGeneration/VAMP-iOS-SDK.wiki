@@ -303,7 +303,7 @@ Xcodeのプロジェクトナビゲータからプロジェクトファイルを
 
 Build SettingsのLinking > Other Linker Flagsに"-ObjC"を指定してください。
 
-<a href="images/man_objective_c_bridging_header.png" target="ios_man"><kbd><img src="images/man_objective_c_bridging_header.png" width="600" alt="Other Linker Flagsの設定"></kbd></a>
+<a href="images/man_other_linker_flag.png" target="ios_man"><kbd><img src="images/man_other_linker_flag.png" width="600" alt="Other Linker Flagsの設定"></kbd></a>
 
 #### info.plistの設定
 iOS14でデフォルトのブラウザAppをChromeに切り替えた際に正しく遷移できなくなるケースがあるため、info.plistに↓追記必須となります
